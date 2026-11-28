@@ -14,7 +14,7 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Dependencias y configuración
+- [x] Tarea 1: Dependencias y configuración
 - [ ] Tarea 2: Inicializar Supabase en main.dart
 - [ ] Tarea 3: Esquema de la base de datos
 - [ ] Tarea 4: Políticas RLS
