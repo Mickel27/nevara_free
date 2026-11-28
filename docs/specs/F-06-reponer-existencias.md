@@ -1,11 +1,11 @@
 ---
 id: F-06
 titulo: Reponer existencias
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
-requisitos: [RF-16, RF-17]
+requisitos: [RF-16, RF-17, RF-32]
 depende_de: [F-05]
 ---
 
@@ -38,6 +38,7 @@ El administrador suma unidades a las existencias de un producto en una tienda, e
 - Solo cambian las existencias de la tienda elegida; las demás tiendas no cambian.
 - Cada reposición guarda la tienda, el producto, las unidades, la fecha y el administrador que la registró.
 - Después de reponer, el estado del producto se vuelve a calcular.
+- La reposición y la suma a las existencias se guardan juntas con la función `reponer_existencias` de la base de datos; si una parte falla, no se guarda nada.
 
 ## Estados
 
@@ -48,6 +49,7 @@ El administrador suma unidades a las existencias de un producto en una tienda, e
 ## Datos
 
 - Producto, tienda, existencias actuales, mínimo, unidades a reponer, fecha y administrador.
+- Se guarda en la tabla `reposicion` y se suma en `inventario`. El administrador que la registra es el usuario con sesión.
 
 ## Criterios de aceptación
 
@@ -76,6 +78,12 @@ Escenario: CA-5
   Dado que la reposición no se puede registrar
   Cuando el administrador la confirma
   Entonces ve "No se pudo registrar la reposición" y las existencias no cambian
+
+Escenario: CA-6
+  Dada una reposición registrada
+  Cuando se cierra la app y se vuelve a abrir
+  Entonces las existencias siguen con las unidades sumadas
+  
 ```
 
 ## Fuera de alcance
@@ -90,3 +98,4 @@ Escenario: CA-5
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.

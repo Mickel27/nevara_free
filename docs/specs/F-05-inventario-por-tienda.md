@@ -1,8 +1,8 @@
 ---
 id: F-05
 titulo: Inventario por tienda
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
 requisitos: [RF-11, RF-12, RF-13]
@@ -47,6 +47,7 @@ El administrador revisa las existencias de cualquier tienda y ve qué productos 
 
 - Producto: código, nombre, categoría y precio.
 - Existencias en la tienda: cantidad, mínimo y estado.
+- Se leen de las tablas `inventario`, `producto`, `categoria` y `tienda`. Solo se muestran productos activos.
 
 ## Criterios de aceptación
 
@@ -94,3 +95,4 @@ Escenario: CA-6
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.

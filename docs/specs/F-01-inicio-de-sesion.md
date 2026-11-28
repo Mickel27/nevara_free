@@ -1,8 +1,8 @@
 ---
 id: F-01
 titulo: Inicio de sesión
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
 requisitos: [RF-25, RF-26, RF-27, RF-28]
@@ -31,6 +31,7 @@ El cajero y el administrador entran a la app con su cuenta y ven solo las opcion
 
 - **A1 · Acceso de demostración:** el usuario elige "Demo administrador" o "Demo cajero" y el sistema entra con la cuenta de demostración de ese rol, sin pedir credenciales.
 - **A2 · Cerrar sesión:** desde cualquier sección, el usuario elige cerrar sesión y el sistema vuelve al inicio de sesión.
+- **A3 · Sesión activa:** si el usuario cerró la app sin cerrar sesión, al volver a abrirla el sistema entra directo a la sección de su rol, sin pedir credenciales.
 
 ## Reglas
 
@@ -47,6 +48,7 @@ El cajero y el administrador entran a la app con su cuenta y ven solo las opcion
 ## Datos
 
 - Correo, contraseña, nombre del usuario, rol y tienda.
+- La cuenta (correo y contraseña) está en Supabase Auth; el nombre, el rol y la tienda se leen de la tabla `usuario`. Las cuentas de demostración también son cuentas de Auth.
 
 ## Criterios de aceptación
 
@@ -75,12 +77,18 @@ Escenario: CA-5
   Dado un usuario dentro de la app
   Cuando cierra sesión
   Entonces vuelve al inicio de sesión y volver atrás no lo regresa a la app
+
+Escenario: CA-6
+  Dado un usuario que cerró la app sin cerrar sesión
+  Cuando vuelve a abrirla
+  Entonces entra directo a la sección de su rol sin escribir credenciales
 ```
 
 ## Fuera de alcance
 
 - Recuperar la contraseña.
 - Crear cuentas nuevas.
+- Crear cuentas nuevas: se hace en F-12.
 
 ## Preguntas abiertas
 
@@ -90,3 +98,4 @@ Escenario: CA-5
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.
