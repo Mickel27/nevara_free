@@ -1,8 +1,8 @@
 ---
 id: F-04
 titulo: Resumen de la cadena
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
 requisitos: [RF-14, RF-15]
@@ -46,6 +46,8 @@ El administrador ve de un vistazo cómo van las tiendas y qué productos están 
 ## Datos
 
 - Productos registrados, productos con bajo stock, ventas del día, transacciones del día, tiendas, ventas por día de la semana y productos con poco inventario por tienda.
+
+- Se calculan a partir de las tablas `producto`, `inventario`, `venta` y `tienda`.
 
 ## Criterios de aceptación
 
@@ -94,3 +96,4 @@ Escenario: CA-6
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.

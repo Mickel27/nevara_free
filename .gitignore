@@ -164,3 +164,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Credenciales de Supabase (no subir al repositorio)
+env.json

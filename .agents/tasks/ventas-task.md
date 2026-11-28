@@ -1,0 +1,82 @@
+# [TASK-006] Registro e historial de ventas
+
+## Metadatos
+- ID: TASK-006
+- Plan asociado: [PLAN-006](../plans/ventas-plan.md)
+- Specs asociadas: [F-02](../../docs/specs/F-02-registrar-venta.md), [F-10](../../docs/specs/F-10-historial-de-ventas.md), [F-11](../../docs/specs/F-11-mis-ventas.md)
+- Responsable: Santiago Sierra
+- Rama: `ventas` (desde `main` con base y auth mergeados)
+- Fecha: 2026-11-28
+- Estado general: NOT_STARTED
+
+## Cómo usar esta lista
+1. Hacer las tareas en orden.
+2. Una tarea se marca `- [x]` solo cuando pasa su verificación, en el mismo commit de su código.
+3. Un commit por tarea, con el mensaje sugerido.
+
+## Resumen de Progreso
+- [ ] Tarea 1: Función registrar_venta
+- [ ] Tarea 2: Modelos de venta
+- [ ] Tarea 3: VentaService con Supabase
+- [ ] Tarea 4: Carga y errores en CajeroScreen
+- [ ] Tarea 5: Confirmar venta contra Supabase
+- [ ] Tarea 6: Historial y Mis ventas con el cajero real
+
+---
+
+## Desglose Detallado
+
+### - [ ] Tarea 1: Función registrar_venta
+- Archivos: `supabase/07_ventas.sql` (crear)
+- Acciones:
+  - [ ] 1. Secuencia `venta_numero_seq` que empieza en 1043.
+  - [ ] 2. `registrar_venta(p_id_tienda bigint, p_items jsonb) returns venta`: bloquea cada fila de inventario (`for update`), valida stock y lanza error si no alcanza.
+  - [ ] 3. Inserta la venta (`'V-' || nextval`, `id_usuario = auth.uid()`), los detalles con el precio actual y descuenta el stock.
+- Verificación:
+  - [ ] En el SQL Editor una venta válida descuenta el stock y una sin stock no guarda nada.
+- Commit: `feat(sql): crea la funcion registrar_venta`
+
+### - [ ] Tarea 2: Modelos de venta
+- Archivos: `lib/models/venta.dart`, `detalle_venta.dart`, `item_carrito.dart`, `test/models/venta_test.dart` (crear), `test/models/item_carrito_test.dart`
+- Acciones:
+  - [ ] 1. `Venta.fromMap` con detalles y `nombreCajero`; `DetalleVenta.fromMap`.
+  - [ ] 2. `ItemCarrito.toMap()` → `{id_producto, cantidad}`.
+  - [ ] 3. Pruebas.
+- Verificación:
+  - [ ] `flutter test test/models` en verde.
+- Commit: `feat(models): agrega fromMap a Venta y DetalleVenta`
+
+### - [ ] Tarea 3: VentaService con Supabase
+- Archivos: `lib/services/venta_service.dart`, `test/services/venta_service_test.dart` (borrar)
+- Acciones:
+  - [ ] 1. `registrar` con `rpc('registrar_venta')`; sin stock → "No hay existencias suficientes para completar la venta".
+  - [ ] 2. `listar` y `deUsuario` con detalles, producto y cajero.
+  - [ ] 3. Quitar `siguienteNumero`.
+- Verificación:
+  - [ ] `flutter analyze` sin problemas.
+- Commit: `feat(services): conecta VentaService con Supabase`
+
+### - [ ] Tarea 4: Carga y errores en CajeroScreen
+- Archivos: `lib/screens/cajero_screen.dart`
+- Acciones:
+  - [ ] 1. `_cargar()` con `_cargando` y `_error`; `EstadoError` con "Reintentar".
+- Verificación:
+  - [ ] Con el wifi apagado se ve el error y "Reintentar" funciona.
+- Commit: `feat(screens): agrega estados de carga y error al panel del cajero`
+
+### - [ ] Tarea 5: Confirmar venta contra Supabase
+- Archivos: `lib/screens/cajero_screen.dart`, `lib/pages/punto_venta_page.dart`
+- Acciones:
+  - [ ] 1. Confirmar llama a `registrar`, recarga inventario y "Mis ventas" y muestra el número devuelto.
+  - [ ] 2. Error: "No se pudo registrar la venta" y el carrito se conserva.
+- Verificación:
+  - [ ] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
+- Commit: `feat(screens): registra las ventas en Supabase`
+
+### - [ ] Tarea 6: Historial y Mis ventas con el cajero real
+- Archivos: `lib/pages/historial_ventas_page.dart`, `lib/pages/mis_ventas_page.dart`, `lib/widgets/fila_venta.dart`, `lib/screens/admin_screen.dart`
+- Acciones:
+  - [ ] 1. Usar `venta.nombreCajero` en vez de `AuthService.nombreDe`.
+- Verificación:
+  - [ ] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
+- Commit: `feat(pages): muestra el historial y mis ventas desde Supabase`

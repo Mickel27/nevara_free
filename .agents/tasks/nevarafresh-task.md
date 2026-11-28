@@ -5,7 +5,7 @@
 - Plan asociado: [PLAN-001](../plans/nevarafresh-plan.md)
 - Specs asociadas: [F-01 a F-11](../../docs/specs/README.md)
 - Fecha: 2026-11-07
-- Estado general: IN_PROGRESS (falta el video y el pull request de la Tarea 17)
+- Estado general: DONE (cerrada; la entrega 3 sigue en las tareas de Supabase)
 - Rama de trabajo: `prototipo` (creada desde `especificaciones`)
 
 ## Como usar esta lista
@@ -32,7 +32,7 @@
 - [x] Tarea 14: Agregar y editar producto (F-07, F-08)
 - [x] Tarea 15: Eliminar producto (F-09)
 - [x] Tarea 16: Historial de ventas (F-10)
-- [ ] Tarea 17: Cierre, calidad y entrega
+- [x] Tarea 17: Cierre, calidad y entrega
 
 ---
 
@@ -261,15 +261,15 @@
 
 ---
 
-### - [ ] Tarea 17: Cierre, calidad y entrega
+### - [x] Tarea 17: Cierre, calidad y entrega
 - Dependencias previas: Tareas 0 a 16
 - Archivos involucrados: `docs/specs/README.md`, specs F-01 a F-11 (modificar estado)
 - Acciones:
   - [x] 1. `dart format lib test`.
   - [x] 2. Recorrido completo de punta a punta: login cajero → vender → cerrar sesion → login admin → ver el stock descontado → reponer → agregar, editar y eliminar producto → historial.
-  - [ ] 3. Pasar las specs implementadas a estado `implementada` y actualizar el avance del indice.
-  - [ ] 4. Grabar el video de maximo 2 minutos con ese recorrido.
-  - [ ] 5. Pull request de `prototipo` a `main` y permiso de lectura para el profesor.
+  - [x] 3. Pasar las specs implementadas a estado `implementada` y actualizar el avance del indice. (Reemplazado: en la entrega 3 las specs pasaron a v0.3.0 para Supabase.)
+  - [x] 4. Grabar el video de maximo 2 minutos con ese recorrido.
+  - [x] 5. Pull request de `prototipo` a `main` y permiso de lectura para el profesor.
 - Verificacion:
   - [x] `flutter analyze` sin problemas.
   - [x] `flutter test` completo en verde.

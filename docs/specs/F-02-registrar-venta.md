@@ -1,8 +1,8 @@
 ---
 id: F-02
 titulo: Registrar venta
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
 requisitos: [RF-01, RF-02, RF-03, RF-04, RF-05, RF-06, RF-07, RF-08, RF-09]
@@ -45,6 +45,7 @@ El cajero registra la venta de un cliente y las existencias de su tienda se desc
 - La venta solo se puede confirmar si tiene al menos un producto.
 - El total es la suma de cantidad × precio de cada producto.
 - Una venta queda a nombre del cajero que la registró y de su tienda.
+- La venta, sus detalles y el descuento de existencias se guardan juntos con la función `registrar_venta` de la base de datos; si alguna parte falla, por ejemplo porque otra caja vendió las últimas unidades, no se guarda nada.
 
 ## Estados
 
@@ -56,6 +57,7 @@ El cajero registra la venta de un cliente y las existencias de su tienda se desc
 
 - Producto: nombre, código, categoría, precio y existencias en la tienda.
 - Venta: número, fecha y hora, cajero, tienda, productos con cantidad y subtotal, y total.
+- Se leen de las tablas `producto`, `categoria` e `inventario`, y se guardan en `venta`, `detalle_venta` e `inventario`.
 
 ## Criterios de aceptación
 
@@ -104,6 +106,11 @@ Escenario: CA-9
   Dado que la venta no se puede registrar
   Cuando el cajero confirma
   Entonces ve "No se pudo registrar la venta", la venta en curso se conserva y ninguna existencia cambia
+
+Escenario: CA-10
+  Dada una venta registrada
+  Cuando se cierra la app y se vuelve a abrir
+  Entonces la venta aparece en "Mis ventas" y las existencias siguen descontadas
 ```
 
 ## Fuera de alcance
@@ -120,3 +127,4 @@ Escenario: CA-9
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.

@@ -1,11 +1,11 @@
 ---
 id: F-09
 titulo: Eliminar producto
-version: 0.2.0
-fecha: 2026-11-07
+version: 0.3.0
+fecha: 2026-11-28
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
-requisitos: [RF-20]
+requisitos: [RF-20, RF-32]
 depende_de: [F-05]
 ---
 
@@ -34,6 +34,7 @@ El administrador quita del catálogo un producto que la cadena ya no vende.
 
 - Eliminar un producto lo quita de todas las tiendas.
 - Las ventas ya registradas con ese producto se conservan en el historial con su nombre y su precio.
+- Eliminar no borra la fila: pone `activo` en falso en la tabla `producto`, para que las ventas que ya lo tienen sigan en el historial.
 
 ## Estados
 
@@ -44,6 +45,7 @@ El administrador quita del catálogo un producto que la cadena ya no vende.
 ## Datos
 
 - Código y nombre del producto.
+- Se actualiza la columna `activo` de la tabla `producto`.
 
 ## Criterios de aceptación
 
@@ -67,6 +69,12 @@ Escenario: CA-4
   Dado que el producto no se puede eliminar
   Cuando el administrador confirma
   Entonces ve "No se pudo eliminar el producto" y el producto sigue en el inventario
+
+Escenario: CA-5
+  Dado un producto eliminado que aparece en una venta anterior
+  Cuando el administrador abre el historial de ventas
+  Entonces la venta sigue mostrando ese producto, pero el producto ya no está en el inventario
+  
 ```
 
 ## Fuera de alcance
@@ -81,3 +89,4 @@ Escenario: CA-4
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.

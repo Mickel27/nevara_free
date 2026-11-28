@@ -2,8 +2,8 @@
 id: F-10
 titulo: Historial de ventas
 version: 0.2.0
-fecha: 2026-11-07
-estado: borrador
+version: 0.3.0
+fecha: 2026-11-28
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
 requisitos: [RF-21, RF-22, RF-23]
 depende_de: [F-02]
@@ -45,6 +45,7 @@ El administrador revisa las ventas de toda la cadena y cuánto se vendió.
 ## Datos
 
 - Venta: fecha y hora, número, cajero, tienda, productos con cantidad, y total.
+- Se leen de las tablas `venta`, `detalle_venta`, `producto`, `usuario` y `tienda`.
 
 ## Criterios de aceptación
 
@@ -88,3 +89,4 @@ Escenario: CA-5
 
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
+- 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.
