@@ -1,10 +1,9 @@
 ---
 documento: requisitos
 proyecto: NevaraFresh
-version: 0.1.0
-fecha: 2026-11-07
-estado: borrador
-basado_en: prd 0.1.0
+version: 0.2.0
+fecha: 2026-11-28
+basado_en: prd 0.2.0
 ---
 
 # Requisitos · NevaraFresh
@@ -45,6 +44,8 @@ basado_en: prd 0.1.0
 - **RF-18** El sistema debe permitir que el administrador agregue un producto con código, nombre, categoría, precio y unidad de medida. *Debe*
 - **RF-19** El sistema debe permitir que el administrador edite los datos de un producto y su mínimo de existencias en una tienda. *Debe*
 - **RF-20** El sistema debe permitir que el administrador elimine un producto. *Debe*
+- **RF-30** El sistema debe permitir que el administrador suba o cambie la foto de un producto al agregarlo o editarlo. *Debería*
+- **RF-31** El sistema debe mostrar la foto de cada producto en el catálogo de venta, o un ícono si el producto no tiene foto. *Debería*
 
 ### O-06 · Cada usuario consulta las ventas que le corresponden
 
@@ -59,6 +60,12 @@ basado_en: prd 0.1.0
 - **RF-26** El sistema debe mostrar a cada usuario solo las opciones de su rol. *Debe*
 - **RF-27** El sistema debe permitir que el usuario cierre sesión. *Debe*
 - **RF-28** El sistema debe permitir entrar como administrador o como cajero de demostración sin escribir credenciales. *Podría*
+- **RF-29** El sistema debe permitir que una persona cree una cuenta de cajero con su nombre, correo, contraseña y tienda. *Debe*
+
+### O-08 · La información de la cadena se conserva
+
+- **RF-32** El sistema debe guardar en la base de datos toda venta, reposición, producto y usuario que se registre. *Debe*
+- **RF-33** El sistema debe entrar directo a la app, sin pedir de nuevo las credenciales, si el usuario tiene una sesión activa. *Debería*
 
 ## No funcionales
 
@@ -67,6 +74,9 @@ basado_en: prd 0.1.0
 - **RNF-03** Registrar una venta de un producto toma como máximo tres acciones desde el catálogo: agregar, confirmar y aceptar el aviso de confirmación. (O-01) *Debería*
 - **RNF-04** Después de confirmar una venta o registrar una reposición, las existencias nuevas se ven en menos de 2 segundos. (O-01, O-04) *Debe*
 - **RNF-05** Las existencias de cada tienda son independientes: una venta o una reposición en una tienda no cambia las existencias de las demás. (O-04) *Debe*
+- **RNF-06** Mientras la app espera una respuesta de Supabase, la pantalla muestra que está cargando; si la operación falla, muestra un mensaje en español y permite reintentar. (O-08) *Debe*
+- **RNF-07** Solo un usuario con sesión puede leer o modificar los datos de la cadena. (O-07) *Debe*
+- **RNF-08** Las llaves de Supabase no se escriben en el código ni se suben al repositorio. (O-08) *Debe*
 
 ## Preguntas abiertas
 
@@ -74,4 +84,5 @@ basado_en: prd 0.1.0
 
 ## Historial
 
+- 0.2.0 · 2026-11-28 · Requisitos de la app funcional con Supabase: registro de cajeros (RF-29), fotos de producto (RF-30, RF-31), persistencia y sesión activa (O-08, RF-32, RF-33) y no funcionales de carga y errores, seguridad y llaves (RNF-06 a RNF-08).
 - 0.1.0 · 2026-11-07 · Primera versión.
