@@ -19,13 +19,13 @@
 - [x] Tarea 3: Esquema de la base de datos
 - [x] Tarea 4: Políticas RLS
 - [x] Tarea 5: Datos iniciales
-- [ ] Tarea 6: Manejo de errores
+- [x] Tarea 6: Manejo de errores
 
 ---
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Dependencias y configuración
+### - [] Tarea 1: Dependencias y configuración
 - Dependencias previas: Ninguna
 - Archivos: `pubspec.yaml`, `env.example.json` (crear), `.gitignore`, archivos generados de `linux/`, `macos/`, `windows/`
 - Acciones:
