@@ -18,7 +18,7 @@
 - [x] Tarea 2: Inicializar Supabase en main.dart
 - [x] Tarea 3: Esquema de la base de datos
 - [x] Tarea 4: Políticas RLS
-- [ ] Tarea 5: Datos iniciales
+- [x] Tarea 5: Datos iniciales
 - [ ] Tarea 6: Manejo de errores
 
 ---
