@@ -16,7 +16,7 @@
 
 ## Resumen de Progreso
 - [x] Tarea 1: Vistas del resumen
-- [ ] Tarea 2: Modelo Resumen
+- [x] Tarea 2: Modelo Resumen
 - [ ] Tarea 3: ResumenService
 - [ ] Tarea 4: Dashboard con datos reales
 - [ ] Tarea 5: Cierre de la entrega
@@ -35,14 +35,14 @@
   - [x] `select * from productos_bajo_stock` muestra Huevos, Tomate, Agua y Pan de Sede Norte.
 - Commit: `feat(sql): crea las vistas del resumen de la cadena`
 
-### - [ ] Tarea 2: Modelo Resumen
+### - [x] Tarea 2: Modelo Resumen
 - Archivos: `lib/models/resumen.dart` (crear), `test/models/resumen_test.dart` (crear)
 - Acciones:
-  - [ ] 1. Clase `Resumen` con los indicadores, las ventas por día y la lista de bajo stock.
-  - [ ] 2. Constructor que arma el resumen a partir de las filas de las vistas.
-  - [ ] 3. Pruebas.
+  - [x] 1. Clase `Resumen` con los indicadores, las ventas por día y la lista de bajo stock.
+  - [x] 2. Constructor que arma el resumen a partir de las filas de las vistas.
+  - [x] 3. Pruebas.
 - Verificación:
-  - [ ] `flutter test test/models/resumen_test.dart` en verde.
+  - [x] `flutter test test/models/resumen_test.dart` en verde.
 - Commit: `feat(models): agrega el modelo Resumen`
 
 ### - [ ] Tarea 3: ResumenService
