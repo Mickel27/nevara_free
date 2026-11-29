@@ -17,8 +17,8 @@
 ## Resumen de Progreso
 - [x] Tarea 1: Trigger de usuario nuevo
 - [x] Tarea 2: Usuario.fromMap
-- [ ] Tarea 3: AuthService con Supabase Auth
-- [ ] Tarea 4: AuthGate
+- [x] Tarea 3: AuthService con Supabase Auth
+- [x] Tarea 4: AuthGate
 - [ ] Tarea 5: Inicio de sesión real
 - [ ] Tarea 6: Registro de cajero
 - [ ] Tarea 7: Cerrar sesión y limpieza
@@ -46,24 +46,24 @@
   - [x] `flutter test test/models/usuario_test.dart` en verde.
 - Commit: `feat(models): agrega fromMap a Usuario`
 
-### - [ ] Tarea 3: AuthService con Supabase Auth
+### - [x] Tarea 3: AuthService con Supabase Auth
 - Archivos: `lib/services/auth_service.dart`, `test/services/auth_service_test.dart` (borrar)
 - Acciones:
-  - [ ] 1. `iniciarSesion`, `registrar`, `entrarDemo`, `cargarUsuarioActual`, `cambios` y `cerrarSesion` según el plan.
-  - [ ] 2. Errores con `mensajeDeError` lanzados como `ServicioException`.
-  - [ ] 3. Usuario inactivo: cerrar sesión y lanzar "Tu cuenta está inactiva".
+  - [x] 1. `iniciarSesion`, `registrar`, `entrarDemo`, `cargarUsuarioActual`, `cambios` y `cerrarSesion` según el plan.
+  - [x] 2. Errores con `mensajeDeError` lanzados como `ServicioException`.
+  - [x] 3. Usuario inactivo: cerrar sesión y lanzar "Tu cuenta está inactiva".
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): conecta AuthService con Supabase Auth`
 
-### - [ ] Tarea 4: AuthGate
+### - [x] Tarea 4: AuthGate
 - Archivos: `lib/auth_gate.dart` (crear), `lib/main.dart`
 - Acciones:
-  - [ ] 1. `StreamBuilder` sobre `AuthService.cambios`: sin sesión → `LoginScreen`.
-  - [ ] 2. Con sesión → `FutureBuilder` de `cargarUsuarioActual()` → `AdminScreen` o `CajeroScreen`, con indicador de carga.
-  - [ ] 3. `main.dart`: `home: const AuthGate()`.
+  - [x] 1. `StreamBuilder` sobre `AuthService.cambios`: sin sesión → `LoginScreen`.
+  - [x] 2. Con sesión → `FutureBuilder` de `cargarUsuarioActual()` → `AdminScreen` o `CajeroScreen`, con indicador de carga.
+  - [x] 3. `main.dart`: `home: const AuthGate()`.
 - Verificación:
-  - [ ] F-01 CA-6: cerrar el navegador sin cerrar sesión y volver a abrir entra directo.
+  - [x] F-01 CA-6: cerrar el navegador sin cerrar sesión y volver a abrir entra directo.
 - Commit: `feat(auth): agrega AuthGate para decidir la pantalla segun la sesion y el rol`
 
 ### - [ ] Tarea 5: Inicio de sesión real
