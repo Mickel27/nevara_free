@@ -67,9 +67,10 @@
 - Commit: `feat(pages): conecta el dashboard con el resumen de Supabase`
 
 ### - [ ] Tarea 5: Cierre de la entrega
-- Archivos: `lib/services/memoria_datos.dart`, `lib/data/mock_data.dart` (borrar), `README.md`, `AGENTS.md`, `docs/specs/README.md`
+- Archivos: `lib/services/memoria_datos.dart`, `lib/data/mock_data.dart` (borrar), `lib/services/auth_service.dart`, `README.md`, `AGENTS.md`, `docs/specs/README.md`
+- Nota: la prueba de `TarjetaProducto` sin `mock_data` la hace Santiago Sierra (TASK-006, tarea 7). Los puntos 2 a 4 de documentación los reparte el equipo.
 - Acciones:
-  - [ ] 1. Borrar el modo en memoria y comprobar que nada lo importa.
+  - [ ] 1. Quitar `AuthService.nombreDe` y el import de `memoria_datos.dart`; borrar el modo en memoria y comprobar que nada lo importa.
   - [ ] 2. README: crear el proyecto, scripts 01 a 08 en orden, bucket, `env.json`, cómo correr, cuentas demo.
   - [ ] 3. AGENTS.md con la carpeta `supabase/` y la estructura nueva.
   - [ ] 4. Avance del índice de specs.
