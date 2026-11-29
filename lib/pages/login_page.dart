@@ -13,7 +13,8 @@ class LoginPage extends StatefulWidget {
   final String? error;
   final void Function(String correo, String contrasena) onIniciar;
   final ValueChanged<Rol> onDemo;
-   /// Abre el registro de cajero (F-12). Si es null, el enlace no se muestra.
+
+  /// Abre el registro de cajero (F-12). Si es null, el enlace no se muestra.
   final VoidCallback? onCrearCuenta;
 
   const LoginPage({
@@ -127,6 +128,19 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ],
         ),
+        if (widget.onCrearCuenta != null) ...[
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('¿Eres cajero nuevo?', style: TextStyle(color: AppColors.textSecondary)),
+              TextButton(
+                onPressed: widget.cargando ? null : widget.onCrearCuenta,
+                child: const Text('Crear cuenta'),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

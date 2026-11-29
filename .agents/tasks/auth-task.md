@@ -19,8 +19,8 @@
 - [x] Tarea 2: Usuario.fromMap
 - [x] Tarea 3: AuthService con Supabase Auth
 - [x] Tarea 4: AuthGate
-- [ ] Tarea 5: Inicio de sesión real
-- [ ] Tarea 6: Registro de cajero
+- [x] Tarea 5: Inicio de sesión real
+- [x] Tarea 6: Registro de cajero
 - [ ] Tarea 7: Cerrar sesión y limpieza
 
 ---
@@ -66,24 +66,24 @@
   - [x] F-01 CA-6: cerrar el navegador sin cerrar sesión y volver a abrir entra directo.
 - Commit: `feat(auth): agrega AuthGate para decidir la pantalla segun la sesion y el rol`
 
-### - [ ] Tarea 5: Inicio de sesión real
+### - [x] Tarea 5: Inicio de sesión real
 - Archivos: `lib/screens/login_screen.dart`, `lib/pages/login_page.dart`
 - Acciones:
-  - [ ] 1. `LoginScreen` usa el nuevo `AuthService` y ya no navega con rutas.
-  - [ ] 2. Botones demo con las cuentas demo de Auth.
-  - [ ] 3. Enlace "Crear cuenta" en `LoginPage`.
+  - [x] 1. `LoginScreen` usa el nuevo `AuthService` y ya no navega con rutas.
+  - [x] 2. Botones demo con las cuentas demo de Auth.
+  - [x] 3. Enlace "Crear cuenta" en `LoginPage`.
 - Verificación:
-  - [ ] F-01 CA-1 a CA-4 contra Supabase.
+  - [x] F-01 CA-1 a CA-4 contra Supabase.
 - Commit: `feat(auth): conecta el inicio de sesion con Supabase`
 
-### - [ ] Tarea 6: Registro de cajero
+### - [x] Tarea 6: Registro de cajero
 - Archivos: `lib/pages/registro_page.dart`, `lib/screens/registro_screen.dart` (crear), `lib/routes/app_routes.dart`
 - Acciones:
-  - [ ] 1. `RegistroPage` sin Scaffold con nombre, correo, contraseña, confirmación y tienda.
-  - [ ] 2. `RegistroScreen` carga tiendas, valida, llama `registrar` y maneja cargando y error.
-  - [ ] 3. Ruta `/registro`.
+  - [x] 1. `RegistroPage` sin Scaffold con nombre, correo, contraseña, confirmación y tienda.
+  - [x] 2. `RegistroScreen` carga tiendas, valida, llama `registrar` y maneja cargando y error.
+  - [x] 3. Ruta `/registro`.
 - Verificación:
-  - [ ] F-12 CA-1 a CA-5 contra Supabase.
+  - [x] F-12 CA-1 a CA-5 contra Supabase.
 - Commit: `feat(auth): agrega la pantalla de registro de cajero`
 
 ### - [ ] Tarea 7: Cerrar sesión y limpieza

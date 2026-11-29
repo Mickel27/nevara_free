@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../models/tienda.dart';
 import '../models/usuario.dart';
 import 'manejo_errores.dart';
 import 'memoria_datos.dart';
@@ -72,6 +73,27 @@ class AuthService {
         rol == Rol.administrador ? correoDemoAdmin : correoDemoCajero,
         contrasenaDemo,
       );
+
+  /// Tiendas para el formulario de registro (F-12). Se leen sin sesión,
+  /// gracias a la política para anónimos de 04_auth.sql.
+  Future<List<Tienda>> tiendasParaRegistro() async {
+    try {
+      final filas = await _db
+          .from('tienda')
+          .select('id_tienda, nombre_tienda, ciudad')
+          .order('nombre_tienda');
+      return [
+        for (final fila in filas)
+          Tienda(
+            id: fila['id_tienda'].toString(),
+            nombre: fila['nombre_tienda'] as String,
+            ciudad: fila['ciudad'] as String,
+          ),
+      ];
+    } catch (e) {
+      throw errorDeServicio(e);
+    }
+  }
 
   /// Lee la fila de `usuario` del que tiene sesión. Null si no hay sesión
   /// o si su cuenta no tiene fila.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/usuario.dart';
 import '../pages/login_page.dart';
+import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
 import '../services/servicio_exception.dart';
 import '../theme/app_colors.dart';
@@ -57,6 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     error: _error,
                     onIniciar: (correo, contrasena) => _entrar(() => auth.iniciarSesion(correo, contrasena)),
                     onDemo: (rol) => _entrar(() => auth.entrarDemo(rol)),
+                    onCrearCuenta: () => Navigator.pushNamed(context, AppRoutes.registro),
                   ),
                 ),
               ),
