@@ -86,11 +86,11 @@
   - [x] F-12 CA-1 a CA-5 contra Supabase.
 - Commit: `feat(auth): agrega la pantalla de registro de cajero`
 
-### - [ ] Tarea 7: Cerrar sesión y limpieza
+### - [x] Tarea 7: Cerrar sesión y limpieza
 - Archivos: `lib/screens/admin_screen.dart`, `lib/screens/cajero_screen.dart`
 - Acciones:
-  - [ ] 1. `cerrarSesion` con `await`; el `AuthGate` vuelve al login.
+  - [x] 1. `cerrarSesion` con `await`; el `AuthGate` vuelve al login.
 - Verificación:
-  - [ ] F-01 CA-5: cerrar sesión y "atrás" no vuelve a la app.
-  - [ ] `flutter analyze` sin problemas.
+  - [x] F-01 CA-5: cerrar sesión y "atrás" no vuelve a la app.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `fix(auth): cierra sesion con Supabase desde admin y cajero`

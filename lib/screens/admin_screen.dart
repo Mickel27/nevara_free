@@ -227,8 +227,17 @@ class _AdminScreenState extends State<AdminScreen> {
     }
   }
 
-  void _cerrarSesion() {
-    AuthService.instancia.cerrarSesion();
+  Future<void> _cerrarSesion() async {
+    try {
+      await AuthService.instancia.cerrarSesion();
+    } on ServicioException catch (e) {
+      if (!mounted) return;
+      mostrarError(context, e.mensaje);
+      return;
+    }
+    if (!mounted) return;
+    // Vuelve a '/' (el AuthGate, que ya no ve sesión y muestra el login)
+    // y borra la pila: "atrás" no regresa al panel (F-01 CA-5).
     Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (route) => false);
   }
 
