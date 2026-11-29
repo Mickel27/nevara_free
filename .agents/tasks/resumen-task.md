@@ -7,7 +7,7 @@
 - Responsable: Jeanfer Rivera
 - Rama: `resumen` (desde `main` con inventario y ventas mergeados)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: EN PROGRESO
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -15,7 +15,7 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Vistas del resumen
+- [x] Tarea 1: Vistas del resumen
 - [ ] Tarea 2: Modelo Resumen
 - [ ] Tarea 3: ResumenService
 - [ ] Tarea 4: Dashboard con datos reales
@@ -28,11 +28,11 @@
 ### - [ ] Tarea 1: Vistas del resumen
 - Archivos: `supabase/08_resumen.sql` (crear)
 - Acciones:
-  - [ ] 1. Vista `ventas_por_dia` (tienda, día, cantidad de ventas, total).
-  - [ ] 2. Vista `productos_bajo_stock` (tienda, producto, stock, mínimo, estado), solo productos activos.
-  - [ ] 3. `with (security_invoker = on)` en ambas.
+  - [x] 1. Vista `ventas_por_dia` (tienda, día, cantidad de ventas, total).
+  - [x] 2. Vista `productos_bajo_stock` (tienda, producto, stock, mínimo, estado), solo productos activos.
+  - [x] 3. `with (security_invoker = on)` en ambas.
 - Verificación:
-  - [ ] `select * from productos_bajo_stock` muestra Huevos, Tomate, Agua y Pan de Sede Norte.
+  - [x] `select * from productos_bajo_stock` muestra Huevos, Tomate, Agua y Pan de Sede Norte.
 - Commit: `feat(sql): crea las vistas del resumen de la cadena`
 
 ### - [ ] Tarea 2: Modelo Resumen
