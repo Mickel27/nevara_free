@@ -7,7 +7,7 @@
 - Responsable: Santiago Samboni
 - Rama: `auth` (desde `main` con la base ya mergeada)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: IN_PROGRESS
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -15,8 +15,8 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Trigger de usuario nuevo
-- [ ] Tarea 2: Usuario.fromMap
+- [x] Tarea 1: Trigger de usuario nuevo
+- [x] Tarea 2: Usuario.fromMap
 - [ ] Tarea 3: AuthService con Supabase Auth
 - [ ] Tarea 4: AuthGate
 - [ ] Tarea 5: Inicio de sesión real
@@ -27,23 +27,23 @@
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Trigger de usuario nuevo
+### - [x] Tarea 1: Trigger de usuario nuevo
 - Archivos: `supabase/04_auth.sql` (crear)
 - Acciones:
-  - [ ] 1. Función `crear_usuario_nuevo()` (`security definer`) que inserta en `usuario` el id, el correo, `nombre_completo` e `id_tienda` de `raw_user_meta_data`, con rol `cajero`.
-  - [ ] 2. Trigger `after insert on auth.users`.
-  - [ ] 3. Comentario con los pasos para crear las cuentas demo en Authentication y el `update usuario set rol = 'administrador', id_tienda = null` para la del admin.
+  - [x] 1. Función `crear_usuario_nuevo()` (`security definer`) que inserta en `usuario` el id, el correo, `nombre_completo` e `id_tienda` de `raw_user_meta_data`, con rol `cajero`.
+  - [x] 2. Trigger `after insert on auth.users`.
+  - [x] 3. Comentario con los pasos para crear las cuentas demo en Authentication y los `insert` que les crean su fila en `usuario` (admin sin tienda, cajero de Sede Norte).
 - Verificación:
-  - [ ] Al crear un usuario desde el panel de Auth aparece su fila en `usuario`.
+  - [x] Las cuentas demo aparecen en `usuario` con su rol; el trigger con tienda se prueba en la Tarea 6.
 - Commit: `feat(sql): crea el trigger que registra el usuario al crear la cuenta`
 
-### - [ ] Tarea 2: Usuario.fromMap
+### - [x] Tarea 2: Usuario.fromMap
 - Archivos: `lib/models/usuario.dart`, `test/models/usuario_test.dart` (crear)
 - Acciones:
-  - [ ] 1. `factory Usuario.fromMap`: rol desde texto, `id_tienda` nulo para el admin, ids como `String`.
-  - [ ] 2. Pruebas: admin sin tienda y cajero con tienda.
+  - [x] 1. `factory Usuario.fromMap`: rol desde texto, `id_tienda` nulo para el admin, ids como `String`.
+  - [x] 2. Pruebas: admin sin tienda y cajero con tienda.
 - Verificación:
-  - [ ] `flutter test test/models/usuario_test.dart` en verde.
+  - [x] `flutter test test/models/usuario_test.dart` en verde.
 - Commit: `feat(models): agrega fromMap a Usuario`
 
 ### - [ ] Tarea 3: AuthService con Supabase Auth
