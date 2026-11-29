@@ -68,8 +68,8 @@
 ### - [ ] Tarea 5: Foto en el formulario de producto
 - Archivos: `lib/widgets/producto_form.dart`
 - Acciones:
-  - [ ] 1. "Elegir foto" con `ImagePicker().pickImage(source: ImageSource.gallery)`, vista previa y "Quitar foto".
-  - [ ] 2. Devolver el `XFile` junto con el producto.
+  - [x] 1. "Elegir foto" con `ImagePicker().pickImage(source: ImageSource.gallery)`, vista previa y "Quitar foto".
+  - [x] 2. Devolver el `XFile` junto con el producto.
 - Verificación:
   - [ ] F-13 A1 a A3 manual.
 - Commit: `feat(widgets): permite elegir la foto en el formulario de producto`
