@@ -7,7 +7,7 @@
 - Responsable: Luis Miguel Delgado
 - Rama: `catalogo-storage` (desde `main` con base y auth mergeados)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: DONE
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -18,10 +18,10 @@
 - [x] Tarea 1: Bucket de fotos
 - [x] Tarea 2: Modelos del catálogo
 - [x] Tarea 3: FotoService
-- [ ] Tarea 4: CatalogoService con Supabase
-- [ ] Tarea 5: Foto en el formulario de producto
+- [x] Tarea 4: CatalogoService con Supabase
+- [x] Tarea 5: Foto en el formulario de producto
 - [x] Tarea 6: Foto en la tarjeta de producto
-- [ ] Tarea 7: Conectar en AdminScreen
+- [x] Tarea 7: Conectar en AdminScreen
 
 ---
 
@@ -55,23 +55,23 @@
   - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega FotoService para subir fotos a Storage`
 
-### - [ ] Tarea 4: CatalogoService con Supabase
+### - [x] Tarea 4: CatalogoService con Supabase
 - Archivos: `lib/services/catalogo_service.dart`, `test/services/catalogo_service_test.dart` (borrar)
 - Acciones:
   - [x] 1. `tiendas`, `categorias`, `productos` (solo activos).
   - [x] 2. `agregar` (foto opcional + inventario en 0 por tienda), `editar` (foto opcional), `eliminar` (`activo = false`).
   - [x] 3. `sku` repetido → "Ya existe un producto con ese código"; demás errores con `mensajeDeError`.
 - Verificación:
-  - [ ] F-07 CA-1 a CA-6 y F-09 contra Supabase.
+  - [x] F-07 CA-1 a CA-6 y F-09 contra Supabase.
 - Commit: `feat(services): conecta CatalogoService con Supabase`
 
-### - [ ] Tarea 5: Foto en el formulario de producto
+### - [x] Tarea 5: Foto en el formulario de producto
 - Archivos: `lib/widgets/producto_form.dart`
 - Acciones:
   - [x] 1. "Elegir foto" con `ImagePicker().pickImage(source: ImageSource.gallery)`, vista previa y "Quitar foto".
   - [x] 2. Devolver el `XFile` junto con el producto.
 - Verificación:
-  - [ ] F-13 A1 a A3 manual.
+  - [x] F-13 A1 a A3 manual.
 - Commit: `feat(widgets): permite elegir la foto en el formulario de producto`
 
 ### - [x] Tarea 6: Foto en la tarjeta de producto
@@ -83,11 +83,11 @@
   - [x] `flutter test test/widgets` en verde.
 - Commit: `feat(widgets): muestra la foto del producto en la tarjeta`
 
-### - [ ] Tarea 7: Conectar en AdminScreen
+### - [x] Tarea 7: Conectar en AdminScreen
 - Archivos: `lib/screens/admin_screen.dart`, `lib/screens/cajero_screen.dart`, `lib/pages/punto_venta_page.dart`
 - Acciones:
-  - [ ] 1. `onAgregar`, `onEditar` y `onEliminar` pasan la foto y muestran cargando y error.
-  - [ ] 2. El punto de venta pasa `urlFoto` a cada `TarjetaProducto`.
+  - [x] 1. `onAgregar`, `onEditar` y `onEliminar` pasan la foto y muestran cargando y error.
+  - [x] 2. El punto de venta pasa `urlFoto` a cada `TarjetaProducto`.
 - Verificación:
-  - [ ] F-07, F-08, F-09 y F-13 completas contra Supabase, incluyendo cerrar y abrir la app.
+  - [x] F-07, F-08, F-09 y F-13 completas contra Supabase, incluyendo cerrar y abrir la app.
 - Commit: `feat(screens): conecta el catalogo y las fotos en las pantallas`
