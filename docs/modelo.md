@@ -57,11 +57,12 @@ El MR se diseñó en Oracle Data Modeler, con tipos de Oracle. Supabase usa Post
 Restricciones que se implementan en la base de datos:
 
 - Llaves primarias y foráneas del MR.
-- Únicos: `producto.sku`, `usuario.correo`, `venta.numero_ticket` y la pareja `inventario (id_tienda, id_producto)`.
+- Únicos: `producto.sku`, `usuario.correo`, `venta.numero_ticket`, `categoria.nombre_categoria` y la pareja `inventario (id_tienda, id_producto)`.
 - `usuario.rol` solo admite `administrador` o `cajero`.
 - Precios, cantidades, subtotales y totales no pueden ser negativos.
 
 ## Historial
 
 - 0.2.0 · 2026-11-28 · Ajustes para Supabase: `id_usuario` como `uuid` de Auth, `id_tienda` opcional para el administrador, `foto_path` en Producto, `numero_ticket` único y traducción de tipos de Oracle a PostgreSQL.
+- 0.2.1 · 2026-11-28 · `categoria.nombre_categoria` único, para que no haya dos categorías con el mismo nombre.
 - 0.1.0 · 2026-11-07 · Primera versión, a partir del MER.
