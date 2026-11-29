@@ -17,6 +17,7 @@ class PuntoVentaPage extends StatelessWidget {
   final List<Producto> productos;
   final Map<String, Inventario> inventarioPorProducto;
   final Map<String, String> nombresCategoria;
+  final Map<String, String> urlsFoto;
   final List<Categoria> categorias;
   final String? categoriaSeleccionada;
   final List<ItemCarrito> carrito;
@@ -36,6 +37,7 @@ class PuntoVentaPage extends StatelessWidget {
     required this.productos,
     required this.inventarioPorProducto,
     required this.nombresCategoria,
+    this.urlsFoto = const {},
     required this.categorias,
     required this.categoriaSeleccionada,
     required this.carrito,
@@ -106,6 +108,7 @@ class PuntoVentaPage extends StatelessWidget {
                       categoria: nombresCategoria[p.idCategoria] ?? '',
                       existencias: inv.existencias,
                       estado: inv.estado,
+                      urlFoto: urlsFoto[p.id],
                       onAgregar: puedeAgregar ? () => onAgregar(p) : null,
                     );
                   },

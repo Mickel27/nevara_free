@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../models/categoria.dart';
 import '../models/producto.dart';
 import '../theme/app_colors.dart';
@@ -13,17 +16,25 @@ class ResultadoProductoForm {
   /// Solo al editar: el mínimo de existencias en la tienda revisada.
   final int? minimo;
 
-  const ResultadoProductoForm({required this.producto, this.minimo});
+  /// Foto elegida en el formulario (F-13), si el administrador seleccionó una.
+  final XFile? foto;
+
+  const ResultadoProductoForm({
+    required this.producto,
+    this.minimo,
+    this.foto,
+  });
 }
 
 /// Modal para agregar (F-07) o editar (F-08) un producto.
-/// Es Stateful solo por los controllers de sus campos.
+/// Es Stateful solo por los controllers de sus campos y la vista previa de la foto.
 /// Devuelve un [ResultadoProductoForm] con `Navigator.pop`.
 class ProductoForm extends StatefulWidget {
   /// null = agregar; con valor = editar.
   final Producto? inicial;
   final int? minimoInicial;
   final String? nombreTienda;
+  final String? urlFotoInicial;
   final List<Categoria> categorias;
 
   /// Códigos que ya existen (sin el del producto que se edita).
@@ -36,6 +47,7 @@ class ProductoForm extends StatefulWidget {
     this.inicial,
     this.minimoInicial,
     this.nombreTienda,
+    this.urlFotoInicial,
   });
 
   @override
@@ -50,9 +62,14 @@ class _ProductoFormState extends State<ProductoForm> {
   late final TextEditingController _minimo;
   late String _idCategoria;
   late bool _perecedero;
+  XFile? _foto;
+  Uint8List? _bytesPreview;
+  bool _sinFoto = false;
   final Map<String, String> _errores = {};
 
   bool get _editando => widget.inicial != null;
+  bool get _tieneFoto =>
+      _bytesPreview != null || (!_sinFoto && widget.urlFotoInicial != null);
 
   @override
   void initState() {
@@ -73,6 +90,26 @@ class _ProductoFormState extends State<ProductoForm> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  Future<void> _elegirFoto() async {
+    final archivo = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (archivo == null) return;
+    final bytes = await archivo.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _foto = archivo;
+      _bytesPreview = bytes;
+      _sinFoto = false;
+    });
+  }
+
+  void _quitarFoto() {
+    setState(() {
+      _foto = null;
+      _bytesPreview = null;
+      _sinFoto = true;
+    });
   }
 
   void _guardar() {
@@ -108,8 +145,16 @@ class _ProductoFormState extends State<ProductoForm> {
       precio: precio,
       unidadMedida: unidad,
       esPerecedero: _perecedero,
+      limpiarFoto: _sinFoto,
     );
-    Navigator.pop(context, ResultadoProductoForm(producto: producto, minimo: _editando ? minimo : null));
+    Navigator.pop(
+      context,
+      ResultadoProductoForm(
+        producto: producto,
+        minimo: _editando ? minimo : null,
+        foto: _foto,
+      ),
+    );
   }
 
   @override
@@ -195,7 +240,29 @@ class _ProductoFormState extends State<ProductoForm> {
                 value: _perecedero,
                 onChanged: (v) => setState(() => _perecedero = v),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
+              const Text('Foto del producto', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _vistaPreviaFoto(),
+                  const SizedBox(width: 12),
+                  BotonNF(
+                    texto: 'Elegir foto',
+                    variante: VariacionBoton.secundario,
+                    icono: Icons.photo_library_outlined,
+                    onPressed: _elegirFoto,
+                  ),
+                  if (_tieneFoto) ...[
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: _quitarFoto,
+                      child: const Text('Quitar foto'),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -213,5 +280,34 @@ class _ProductoFormState extends State<ProductoForm> {
         ),
       ),
     );
+  }
+
+  Widget _vistaPreviaFoto() {
+    Widget contenido;
+    if (_bytesPreview != null) {
+      contenido = Image.memory(_bytesPreview!, fit: BoxFit.cover);
+    } else if (!_sinFoto && widget.urlFotoInicial != null) {
+      contenido = Image.network(
+        widget.urlFotoInicial!,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => _iconoFoto(),
+      );
+    } else {
+      contenido = _iconoFoto();
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        width: 64,
+        height: 64,
+        color: AppColors.background,
+        child: contenido,
+      ),
+    );
+  }
+
+  Widget _iconoFoto() {
+    return const Icon(Icons.image_outlined, size: 28, color: AppColors.textMuted);
   }
 }

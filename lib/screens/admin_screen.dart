@@ -11,7 +11,9 @@ import '../pages/inventario_page.dart';
 import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
 import '../services/catalogo_service.dart';
+import '../services/foto_service.dart';
 import '../services/inventario_service.dart';
+import '../services/manejo_errores.dart';
 import '../services/servicio_exception.dart';
 import '../services/venta_service.dart';
 import '../utils/formato.dart';
@@ -161,32 +163,50 @@ class _AdminScreenState extends State<AdminScreen> {
       ),
     );
     if (resultado == null || !mounted) return;
+    setState(() => _cargando = true);
     try {
-      final p = await CatalogoService.instancia.agregar(resultado.producto);
+      final p = await CatalogoService.instancia.agregar(
+        resultado.producto,
+        foto: resultado.foto,
+      );
       await _recargar();
       if (!mounted) return;
       mostrarNotificacion(context, titulo: 'Producto agregado', detalle: '${p.nombre} · 0 und. en cada tienda');
     } on ServicioException catch (e) {
       if (!mounted) return;
-      mostrarError(context, e.mensaje == 'Ya existe un producto con ese código' ? e.mensaje : 'No se pudo agregar el producto');
+      final mostrarDirecto =
+          e.mensaje == 'Ya existe un producto con ese código' ||
+          e.mensaje == MensajesError.foto;
+      mostrarError(context, mostrarDirecto ? e.mensaje : 'No se pudo agregar el producto');
+    } finally {
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
   Future<void> _editarProducto(Inventario inv) async {
-    final producto = _productosMap[inv.idProducto]!;
+    final producto = _productosMap[inv.idProducto];
+    if (producto == null) return;
+    final urlFotoInicial = producto.fotoPath != null && producto.fotoPath!.isNotEmpty
+        ? FotoService.instancia.urlPublica(producto.fotoPath!)
+        : null;
     final resultado = await showDialog<ResultadoProductoForm>(
       context: context,
       builder: (_) => ProductoForm(
         inicial: producto,
         minimoInicial: inv.minimo,
-        nombreTienda: _tiendasMap[inv.idTienda]!.nombre,
+        nombreTienda: _tiendasMap[inv.idTienda]?.nombre,
+        urlFotoInicial: urlFotoInicial,
         categorias: _categorias,
         skusUsados: [for (final p in _productos) if (p.id != producto.id) p.sku],
       ),
     );
     if (resultado == null || !mounted) return;
+    setState(() => _cargando = true);
     try {
-      await CatalogoService.instancia.editar(resultado.producto);
+      await CatalogoService.instancia.editar(
+        resultado.producto,
+        foto: resultado.foto,
+      );
       final minimo = resultado.minimo;
       if (minimo != null && minimo != inv.minimo) {
         await InventarioService.instancia.cambiarMinimo(
@@ -198,14 +218,20 @@ class _AdminScreenState extends State<AdminScreen> {
       await _recargar();
       if (!mounted) return;
       mostrarNotificacion(context, titulo: 'Producto actualizado', detalle: resultado.producto.nombre);
-    } on ServicioException {
+    } on ServicioException catch (e) {
       if (!mounted) return;
-      mostrarError(context, 'No se pudo actualizar el producto');
+      final mostrarDirecto =
+          e.mensaje == 'Ya existe un producto con ese código' ||
+          e.mensaje == MensajesError.foto;
+      mostrarError(context, mostrarDirecto ? e.mensaje : 'No se pudo actualizar el producto');
+    } finally {
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
   Future<void> _eliminarProducto(Inventario inv) async {
-    final producto = _productosMap[inv.idProducto]!;
+    final producto = _productosMap[inv.idProducto];
+    if (producto == null) return;
     final confirmado = await showDialog<bool>(
       context: context,
       builder: (_) => ModalNF(
@@ -216,6 +242,7 @@ class _AdminScreenState extends State<AdminScreen> {
       ),
     );
     if (confirmado != true || !mounted) return;
+    setState(() => _cargando = true);
     try {
       await CatalogoService.instancia.eliminar(producto.id);
       await _recargar();
@@ -224,6 +251,8 @@ class _AdminScreenState extends State<AdminScreen> {
     } on ServicioException {
       if (!mounted) return;
       mostrarError(context, 'No se pudo eliminar el producto');
+    } finally {
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
@@ -309,7 +338,12 @@ class _AdminScreenState extends State<AdminScreen> {
     final inv = _inventario.where((i) => _tiendaDashboard == null || i.idTienda == _tiendaDashboard).toList();
     final ventas = _ventas.where((v) => _tiendaDashboard == null || v.idTienda == _tiendaDashboard).toList();
 
-    final enRiesgo = inv.where((i) => i.estado != EstadoStock.disponible).toList()
+    final enRiesgo = inv
+        .where((i) =>
+            i.estado != EstadoStock.disponible &&
+            productos.containsKey(i.idProducto) &&
+            tiendas.containsKey(i.idTienda))
+        .toList()
       ..sort((a, b) => a.existencias.compareTo(b.existencias));
 
     // Tienda con más productos en riesgo, para el aviso y el detalle.
@@ -321,7 +355,7 @@ class _AdminScreenState extends State<AdminScreen> {
     String? alerta;
     if (porTienda.isNotEmpty) {
       final peor = porTienda.entries.reduce((a, b) => a.value.length >= b.value.length ? a : b);
-      final nombre = tiendas[peor.key]!.nombre;
+      final nombre = tiendas[peor.key]?.nombre ?? '';
       final bajos = peor.value.where((i) => i.estado == EstadoStock.bajo).length;
       final agotados = peor.value.where((i) => i.estado == EstadoStock.agotado).length;
       detalleBajo = '${peor.value.length} en $nombre';
@@ -346,14 +380,14 @@ class _AdminScreenState extends State<AdminScreen> {
       ventasDelDia: ventasHoy.fold(0, (s, v) => s + v.total),
       transaccionesDelDia: ventasHoy.length,
       numeroTiendas: _tiendaDashboard == null ? _tiendas.length : 1,
-      detalleTiendas: _tiendaDashboard == null ? 'En $ciudades ciudades' : tiendas[_tiendaDashboard]!.ciudad,
+      detalleTiendas: _tiendaDashboard == null ? 'En $ciudades ciudades' : (tiendas[_tiendaDashboard]?.ciudad ?? ''),
       ventasSemana: valores,
       diasSemana: dias,
       pocoInventario: [
         for (final i in enRiesgo.take(6))
           ItemPocoInventario(
-            producto: productos[i.idProducto]!.nombre,
-            tienda: tiendas[i.idTienda]!.nombre,
+            producto: productos[i.idProducto]?.nombre ?? '',
+            tienda: tiendas[i.idTienda]?.nombre ?? '',
             existencias: i.existencias,
             minimo: i.minimo,
             estado: i.estado,

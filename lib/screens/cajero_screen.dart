@@ -12,6 +12,7 @@ import '../pages/stock_tienda_page.dart';
 import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
 import '../services/catalogo_service.dart';
+import '../services/foto_service.dart';
 import '../services/inventario_service.dart';
 import '../services/servicio_exception.dart';
 import '../services/venta_service.dart';
@@ -263,6 +264,11 @@ class _CajeroScreenState extends State<CajeroScreen> {
 
     // Datos derivados: se calculan aquí, no se guardan como estado.
     final catalogo = productosTienda.where((p) => _coincide(p, _busquedaVenta, _categoriaVenta)).toList();
+    final urlsFoto = <String, String>{
+      for (final p in catalogo)
+        if (p.fotoPath != null && p.fotoPath!.isNotEmpty)
+          p.id: FotoService.instancia.urlPublica(p.fotoPath!),
+    };
     final filasStock = _inventario
         .where((i) => productosMap.containsKey(i.idProducto))
         .where((i) => _coincide(productosMap[i.idProducto]!, _busquedaStock, _categoriaStock))
@@ -278,6 +284,7 @@ class _CajeroScreenState extends State<CajeroScreen> {
           productos: catalogo,
           inventarioPorProducto: porProducto,
           nombresCategoria: _nombresCategoria,
+          urlsFoto: urlsFoto,
           categorias: _categorias,
           categoriaSeleccionada: _categoriaVenta,
           carrito: List.unmodifiable(_carrito),

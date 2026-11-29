@@ -13,6 +13,7 @@ class TarjetaProducto extends StatelessWidget {
   final String categoria;
   final int existencias;
   final EstadoStock estado;
+  final String? urlFoto;
   final VoidCallback? onAgregar;
 
   const TarjetaProducto({
@@ -21,6 +22,7 @@ class TarjetaProducto extends StatelessWidget {
     required this.categoria,
     required this.existencias,
     required this.estado,
+    this.urlFoto,
     this.onAgregar,
   });
 
@@ -81,11 +83,8 @@ class TarjetaProducto extends StatelessWidget {
               color: agotado ? const Color(0xFFF1F5F9) : const Color(0xFFECFDF5),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(
-              iconoCategoria(categoria),
-              size: 30,
-              color: agotado ? AppColors.textMuted : AppColors.primary,
-            ),
+            clipBehavior: Clip.antiAlias,
+            child: _imagenOIcono(agotado),
           ),
           const SizedBox(height: 10),
           Text(
@@ -138,6 +137,22 @@ class TarjetaProducto extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _imagenOIcono(bool agotado) {
+    final icono = Icon(
+      iconoCategoria(categoria),
+      size: 30,
+      color: agotado ? AppColors.textMuted : AppColors.primary,
+    );
+    if (urlFoto == null || urlFoto!.isEmpty) return icono;
+    return Image.network(
+      urlFoto!,
+      width: double.infinity,
+      height: 72,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => icono,
     );
   }
 }

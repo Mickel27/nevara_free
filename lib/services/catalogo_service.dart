@@ -1,72 +1,132 @@
+import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../models/categoria.dart';
-import '../models/inventario.dart';
 import '../models/producto.dart';
 import '../models/tienda.dart';
-import 'memoria_datos.dart';
+import 'foto_service.dart';
+import 'manejo_errores.dart';
 import 'servicio_exception.dart';
 
-/// Tiendas, categorías y productos (F-07, F-08, F-09).
+/// Tiendas, categorías y productos conectados a Supabase (F-07, F-08, F-09, F-13).
 class CatalogoService {
   CatalogoService._();
 
   static final CatalogoService instancia = CatalogoService._();
 
-  final MemoriaDatos _db = MemoriaDatos.instancia;
+  SupabaseClient get _db => Supabase.instance.client;
 
   Future<List<Tienda>> tiendas() async {
-    await _db.esperar();
-    return List.unmodifiable(_db.tiendas);
+    try {
+      final filas = await _db.from('tienda').select().order('nombre_tienda');
+      return filas.map(Tienda.fromMap).toList();
+    } catch (e) {
+      throw errorDeServicio(e);
+    }
   }
 
   Future<List<Categoria>> categorias() async {
-    await _db.esperar();
-    return List.unmodifiable(_db.categorias);
+    try {
+      final filas =
+          await _db.from('categoria').select().order('nombre_categoria');
+      return filas.map(Categoria.fromMap).toList();
+    } catch (e) {
+      throw errorDeServicio(e);
+    }
   }
 
-  /// Solo productos activos.
+  /// Solo productos activos, ordenados por SKU.
   Future<List<Producto>> productos() async {
-    await _db.esperar();
-    return List.unmodifiable(_db.productos.where((p) => p.activo));
+    try {
+      final filas = await _db
+          .from('producto')
+          .select()
+          .eq('activo', true)
+          .order('sku');
+      return filas.map(Producto.fromMap).toList();
+    } catch (e) {
+      throw errorDeServicio(e);
+    }
   }
 
-  /// Agrega un producto y le crea 0 existencias y mínimo 0 en cada tienda.
-  Future<Producto> agregar(Producto nuevo) async {
-    await _db.esperar();
+  /// Agrega un producto (subiendo [foto] si viene) y crea inventario en 0 por tienda.
+  Future<Producto> agregar(Producto nuevo, {XFile? foto}) async {
     _validar(nuevo);
-    if (_db.productos.any((p) => p.sku == nuevo.sku)) {
-      throw const ServicioException('Ya existe un producto con ese código');
+    try {
+      var porGuardar = nuevo.copyWith(activo: true);
+      if (foto != null) {
+        final ruta = await FotoService.instancia.subir(foto);
+        porGuardar = porGuardar.copyWith(fotoPath: ruta);
+      }
+
+      final fila = await _db
+          .from('producto')
+          .insert(porGuardar.toMap())
+          .select()
+          .single();
+      final creado = Producto.fromMap(fila);
+
+      final listaTiendas = await tiendas();
+      if (listaTiendas.isNotEmpty) {
+        final idProducto = int.tryParse(creado.id) ?? creado.id;
+        await _db.from('inventario').insert([
+          for (final tienda in listaTiendas)
+            {
+              'id_tienda': int.tryParse(tienda.id) ?? tienda.id,
+              'id_producto': idProducto,
+              'stock_actual': 0,
+              'stock_minimo': 0,
+            },
+        ]);
+      }
+
+      return creado;
+    } catch (e) {
+      throw _traducirErrorProducto(e);
     }
-    final producto = nuevo.copyWith(id: 'p${_db.productos.length + 1}', activo: true);
-    _db.productos.add(producto);
-    for (final tienda in _db.tiendas) {
-      _db.inventario.add(Inventario(
-        idTienda: tienda.id,
-        idProducto: producto.id,
-        existencias: 0,
-        minimo: 0,
-      ));
-    }
-    return producto;
   }
 
-  Future<Producto> editar(Producto editado) async {
-    await _db.esperar();
+  /// Actualiza un producto existente (subiendo [foto] si viene una nueva).
+  Future<Producto> editar(Producto editado, {XFile? foto}) async {
     _validar(editado);
-    if (_db.productos.any((p) => p.sku == editado.sku && p.id != editado.id)) {
-      throw const ServicioException('Ya existe un producto con ese código');
+    try {
+      var porGuardar = editado;
+      if (foto != null) {
+        final ruta = await FotoService.instancia.subir(foto);
+        porGuardar = porGuardar.copyWith(fotoPath: ruta);
+      }
+
+      final idProducto = int.tryParse(porGuardar.id) ?? porGuardar.id;
+      final fila = await _db
+          .from('producto')
+          .update(porGuardar.toMap())
+          .eq('id_producto', idProducto)
+          .select()
+          .single();
+      return Producto.fromMap(fila);
+    } catch (e) {
+      throw _traducirErrorProducto(e);
     }
-    final i = _db.productos.indexWhere((p) => p.id == editado.id);
-    if (i < 0) throw const ServicioException('No se pudo actualizar el producto');
-    _db.productos[i] = editado;
-    return editado;
   }
 
   /// No borra: marca el producto como inactivo para conservar el historial.
   Future<void> eliminar(String idProducto) async {
-    await _db.esperar();
-    final i = _db.productos.indexWhere((p) => p.id == idProducto);
-    if (i < 0) throw const ServicioException('No se pudo eliminar el producto');
-    _db.productos[i] = _db.productos[i].copyWith(activo: false);
+    try {
+      final id = int.tryParse(idProducto) ?? idProducto;
+      await _db
+          .from('producto')
+          .update({'activo': false})
+          .eq('id_producto', id);
+    } catch (e) {
+      throw errorDeServicio(e);
+    }
+  }
+
+  ServicioException _traducirErrorProducto(Object e) {
+    if (e is PostgrestException && e.code == '23505') {
+      return const ServicioException('Ya existe un producto con ese código');
+    }
+    return errorDeServicio(e);
   }
 
   void _validar(Producto p) {
