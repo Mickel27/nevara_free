@@ -16,7 +16,7 @@
 
 ## Resumen de Progreso
 - [x] Tarea 1: Bucket de fotos
-- [ ] Tarea 2: Modelos del catálogo
+- [x] Tarea 2: Modelos del catálogo
 - [ ] Tarea 3: FotoService
 - [ ] Tarea 4: CatalogoService con Supabase
 - [ ] Tarea 5: Foto en el formulario de producto
@@ -36,14 +36,14 @@
   - [x] El bucket aparece en Storage y una imagen subida a mano se ve por su URL pública.
 - Commit: `feat(sql): crea el bucket de fotos de producto y sus politicas`
 
-### - [ ] Tarea 2: Modelos del catálogo
+### - [x] Tarea 2: Modelos del catálogo
 - Archivos: `lib/models/producto.dart`, `categoria.dart`, `tienda.dart`, `test/models/producto_test.dart` (crear)
 - Acciones:
-  - [ ] 1. `Producto`: campo `fotoPath`, `fromMap`, `toMap` y `copyWith`.
-  - [ ] 2. `Categoria` y `Tienda`: `fromMap`.
-  - [ ] 3. Pruebas de `Producto` con y sin foto.
+  - [x] 1. `Producto`: campo `fotoPath`, `fromMap`, `toMap` y `copyWith`.
+  - [x] 2. `Categoria` y `Tienda`: `fromMap`.
+  - [x] 3. Pruebas de `Producto` con y sin foto.
 - Verificación:
-  - [ ] `flutter test test/models/producto_test.dart` en verde.
+  - [x] `flutter test test/models/producto_test.dart` en verde.
 - Commit: `feat(models): agrega fromMap y foto a los modelos del catalogo`
 
 ### - [ ] Tarea 3: FotoService
