@@ -58,9 +58,9 @@
 ### - [ ] Tarea 4: CatalogoService con Supabase
 - Archivos: `lib/services/catalogo_service.dart`, `test/services/catalogo_service_test.dart` (borrar)
 - Acciones:
-  - [ ] 1. `tiendas`, `categorias`, `productos` (solo activos).
-  - [ ] 2. `agregar` (foto opcional + inventario en 0 por tienda), `editar` (foto opcional), `eliminar` (`activo = false`).
-  - [ ] 3. `sku` repetido → "Ya existe un producto con ese código"; demás errores con `mensajeDeError`.
+  - [x] 1. `tiendas`, `categorias`, `productos` (solo activos).
+  - [x] 2. `agregar` (foto opcional + inventario en 0 por tienda), `editar` (foto opcional), `eliminar` (`activo = false`).
+  - [x] 3. `sku` repetido → "Ya existe un producto con ese código"; demás errores con `mensajeDeError`.
 - Verificación:
   - [ ] F-07 CA-1 a CA-6 y F-09 contra Supabase.
 - Commit: `feat(services): conecta CatalogoService con Supabase`
