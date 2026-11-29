@@ -15,7 +15,7 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Bucket de fotos
+- [x] Tarea 1: Bucket de fotos
 - [ ] Tarea 2: Modelos del catálogo
 - [ ] Tarea 3: FotoService
 - [ ] Tarea 4: CatalogoService con Supabase
@@ -27,13 +27,13 @@
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Bucket de fotos
+### - [x] Tarea 1: Bucket de fotos
 - Archivos: `supabase/05_storage.sql` (crear)
 - Acciones:
-  - [ ] 1. Crear el bucket público `productos` (`insert into storage.buckets ... on conflict do nothing`).
-  - [ ] 2. Políticas de `storage.objects`: subir y actualizar `to authenticated` en ese bucket.
+  - [x] 1. Crear el bucket público `productos` (`insert into storage.buckets ... on conflict do nothing`).
+  - [x] 2. Políticas de `storage.objects`: subir y actualizar `to authenticated` en ese bucket.
 - Verificación:
-  - [ ] El bucket aparece en Storage y una imagen subida a mano se ve por su URL pública.
+  - [x] El bucket aparece en Storage y una imagen subida a mano se ve por su URL pública.
 - Commit: `feat(sql): crea el bucket de fotos de producto y sus politicas`
 
 ### - [ ] Tarea 2: Modelos del catálogo
