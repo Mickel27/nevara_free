@@ -3,7 +3,7 @@
 ## Metadatos
 - ID: PLAN-006
 - Specs asociadas: [F-02](../../docs/specs/F-02-registrar-venta.md), [F-10](../../docs/specs/F-10-historial-de-ventas.md), [F-11](../../docs/specs/F-11-mis-ventas.md)
-- Responsable: Santiago Sierra
+- Responsables: Santiago Sierra (tareas 1, 3 a 6) y Jeanfer Rivera (tarea 2: modelos `Venta` y `DetalleVenta`)
 - Rama: `ventas`
 - Depende de: PLAN-002, PLAN-003
 - Fecha: 2026-11-28
@@ -28,7 +28,7 @@ Una venta se registra con la función SQL `registrar_venta`, que crea la venta, 
 | :--- | :--- | :--- |
 | `lib/models/venta.dart` | modificar | `fromMap` con sus detalles; campo `String nombreCajero` (desde `usuario(nombre_completo)`) |
 | `lib/models/detalle_venta.dart` | modificar | `fromMap` (nombre del producto desde `producto(nombre_producto)`) |
-| `lib/models/item_carrito.dart` | modificar | `toMap()` → `{id_producto, cantidad}` para la RPC |
+| `lib/models/item_carrito.dart` | modificar | `toMap()` → `{id_producto, cantidad}` para la RPC (va en la tarea 3, con `registrar`) |
 
 ### Servicios
 | Método de `VentaService` | Descripción |
@@ -78,3 +78,8 @@ sequenceDiagram
 ## Calidad y Riesgos
 - Se borra `test/services/venta_service_test.dart` (probaba la versión en memoria).
 - Dos cajas vendiendo el último producto a la vez: el `for update` hace que la segunda falle sin guardar nada.
+- `nombreCajero` tiene valor por defecto `''` para que el modo en memoria siga compilando hasta el cierre.
+
+## Historial
+- 2026-11-28 · Primera versión.
+- 2026-11-29 · Los modelos `Venta` y `DetalleVenta` (tarea 2) pasan a Jeanfer Rivera; `ItemCarrito.toMap` pasa a la tarea 3.

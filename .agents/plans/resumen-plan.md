@@ -5,7 +5,7 @@
 - Specs asociadas: [F-04](../../docs/specs/F-04-resumen-de-la-cadena.md)
 - Responsable: Jeanfer Rivera
 - Rama: `resumen`
-- Depende de: PLAN-005 y PLAN-006 (usa inventario y ventas reales)
+- Depende de: PLAN-002 (tablas y datos iniciales). Con PLAN-005 y PLAN-006 las vistas reciben ventas y reposiciones reales, pero el código no cambia
 - Fecha: 2026-11-28
 - Estado: READY_FOR_TASKS
 
@@ -25,20 +25,20 @@ Los indicadores del Dashboard se calculan en la base de datos con dos vistas, en
 ### Modelos
 | Archivo | Acción | Descripción |
 | :--- | :--- | :--- |
-| `lib/models/resumen.dart` | crear | `Resumen`: productos registrados, bajo stock, ventas del día (valor y cantidad), tiendas, ventas por día de la semana y lista de productos en bajo stock |
+| `lib/models/resumen.dart` | crear | `Resumen`: productos registrados, bajo stock, ventas del día (valor y cantidad), tiendas, ventas por día de la semana, lista de productos en bajo stock y variación frente a la semana anterior |
 
 ### Servicios
 | Método de `ResumenService` | Descripción |
 | :--- | :--- |
-| `Future<Resumen> cargar({String? idTienda})` | Lee las dos vistas (filtradas por tienda si se elige) y cuenta productos activos y tiendas |
+| `Future<Resumen> cargar({String? idTienda})` | Lee las dos vistas (filtradas por tienda si se elige; ventas de los últimos 14 días) y cuenta productos activos y tiendas |
 
 ### Pages, widgets y Screens
 | Archivo | Acción | Responsabilidad |
 | :--- | :--- | :--- |
 | `lib/pages/dashboard_page.dart` | modificar | Recibe un `Resumen`, `cargando` y `error`; deja de calcular en `build` |
-| `lib/widgets/grafico_ventas_semana.dart` | modificar | Recibe los totales por día del `Resumen` |
+| `lib/widgets/grafico_ventas_semana.dart` | modificar | Recibe los 7 `VentaDelDia` del `Resumen`, la variación y `cargando` |
 | `lib/widgets/tarjeta_estadistica.dart` | modificar | Estado de carga (valor "—" mientras carga) |
-| `lib/screens/admin_screen.dart` | modificar | Llama a `ResumenService.cargar` al entrar al Dashboard y al cambiar de tienda |
+| `lib/screens/admin_screen.dart` | modificar | Llama a `ResumenService.cargar` al entrar, al cambiar de tienda y después de cada acción; guarda `_resumen`, `_cargandoResumen` y `_errorResumen` |
 
 ## Estrategia de Pruebas
 | Escenario | Prueba | Archivo |
