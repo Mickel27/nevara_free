@@ -20,7 +20,7 @@
 - [x] Tarea 3: FotoService
 - [ ] Tarea 4: CatalogoService con Supabase
 - [ ] Tarea 5: Foto en el formulario de producto
-- [ ] Tarea 6: Foto en la tarjeta de producto
+- [x] Tarea 6: Foto en la tarjeta de producto
 - [ ] Tarea 7: Conectar en AdminScreen
 
 ---
@@ -74,13 +74,13 @@
   - [ ] F-13 A1 a A3 manual.
 - Commit: `feat(widgets): permite elegir la foto en el formulario de producto`
 
-### - [ ] Tarea 6: Foto en la tarjeta de producto
+### - [x] Tarea 6: Foto en la tarjeta de producto
 - Archivos: `lib/widgets/tarjeta_producto.dart`, `test/widgets/tarjeta_producto_test.dart`
 - Acciones:
-  - [ ] 1. Parámetro `String? urlFoto`; `Image.network` con `errorBuilder` que muestra el ícono.
-  - [ ] 2. Prueba: sin foto muestra el ícono (F-13 CA-2).
+  - [x] 1. Parámetro `String? urlFoto`; `Image.network` con `errorBuilder` que muestra el ícono.
+  - [x] 2. Prueba: sin foto muestra el ícono (F-13 CA-2).
 - Verificación:
-  - [ ] `flutter test test/widgets` en verde.
+  - [x] `flutter test test/widgets` en verde.
 - Commit: `feat(widgets): muestra la foto del producto en la tarjeta`
 
 ### - [ ] Tarea 7: Conectar en AdminScreen

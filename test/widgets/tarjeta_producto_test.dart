@@ -41,4 +41,16 @@ void main() {
     await tester.tap(find.text('Agregar'));
     expect(agregado, isTrue);
   });
+
+  testWidgets('F-13 CA-2: un producto sin foto muestra el ícono', (tester) async {
+    await tester.pumpWidget(_envolver(TarjetaProducto(
+      producto: leche,
+      categoria: 'Lácteos',
+      existencias: 30,
+      estado: EstadoStock.disponible,
+    )));
+
+    expect(find.byType(Image), findsNothing);
+    expect(find.byIcon(TarjetaProducto.iconoCategoria('Lácteos')), findsOneWidget);
+  });
 }
