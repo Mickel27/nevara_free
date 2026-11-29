@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import '../models/usuario.dart';
 import '../pages/login_page.dart';
-import '../routes/app_routes.dart';
 import '../services/auth_service.dart';
 import '../services/servicio_exception.dart';
 import '../theme/app_colors.dart';
 import '../widgets/logo.dart';
 
 /// Pantalla de inicio de sesión (F-01). Guarda solo si está cargando
-/// y el último error; llama a AuthService y navega según el rol.
+/// y el último error; llama a AuthService. No navega: el AuthGate
+/// muestra el panel del rol cuando Supabase avisa que hay sesión.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -26,14 +26,9 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
     try {
-      final usuario = await accion();
-      if (!mounted) return;
-      // Borra la pila: después de entrar, "atrás" no vuelve al login (F-01 CA-5).
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        usuario.rol == Rol.administrador ? AppRoutes.admin : AppRoutes.cajero,
-        (route) => false,
-      );
+      await accion();
+      // No se navega aquí: el AuthGate escucha el inicio de sesión de Supabase
+      // y reemplaza esta pantalla por la del rol, así "atrás" no vuelve al login (F-01 CA-5).
     } on ServicioException catch (e) {
       if (!mounted) return;
       setState(() {

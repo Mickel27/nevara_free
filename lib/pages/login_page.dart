@@ -13,6 +13,8 @@ class LoginPage extends StatefulWidget {
   final String? error;
   final void Function(String correo, String contrasena) onIniciar;
   final ValueChanged<Rol> onDemo;
+   /// Abre el registro de cajero (F-12). Si es null, el enlace no se muestra.
+  final VoidCallback? onCrearCuenta;
 
   const LoginPage({
     super.key,
@@ -20,6 +22,7 @@ class LoginPage extends StatefulWidget {
     required this.error,
     required this.onIniciar,
     required this.onDemo,
+    this.onCrearCuenta,
   });
 
   @override
