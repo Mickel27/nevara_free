@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/categoria.dart';
 import '../models/inventario.dart';
 import '../models/producto.dart';
+import '../models/resumen.dart';
 import '../models/tienda.dart';
 import '../models/usuario.dart';
 import '../models/venta.dart';
@@ -14,6 +15,7 @@ import '../services/catalogo_service.dart';
 import '../services/foto_service.dart';
 import '../services/inventario_service.dart';
 import '../services/manejo_errores.dart';
+import '../services/resumen_service.dart';
 import '../services/servicio_exception.dart';
 import '../services/venta_service.dart';
 import '../utils/formato.dart';
@@ -43,7 +45,6 @@ class _AdminScreenState extends State<AdminScreen> {
     ItemMenuData(icono: Icons.history, texto: 'Historial de ventas'),
   ];
   static const _porPagina = 10;
-  static const _diasCortos = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
   // ---- Estado ----
   Usuario? _usuario;
@@ -55,6 +56,12 @@ class _AdminScreenState extends State<AdminScreen> {
   List<Producto> _productos = [];
   List<Inventario> _inventario = [];
   List<Venta> _ventas = [];
+
+  // Resumen del Dashboard (F-04): lo calcula la base de datos y tiene
+  // su propia carga y su propio error, así un fallo aquí no tapa el resto.
+  Resumen? _resumen;
+  bool _cargandoResumen = true;
+  String? _errorResumen;
 
   String? _tiendaDashboard; // null = todas
   String _tiendaInventario = 't1';
@@ -115,6 +122,33 @@ class _AdminScreenState extends State<AdminScreen> {
       _inventario = inventario;
       _ventas = ventas;
     });
+    // Después de cada acción (reponer, agregar, editar, eliminar) el
+    // resumen también cambia: se vuelve a pedir a Supabase.
+    _cargarResumen();
+  }
+
+  /// Pide el resumen de la cadena, o de la tienda elegida en el selector (F-04 A1).
+  Future<void> _cargarResumen() async {
+    final tienda = _tiendaDashboard;
+    setState(() {
+      _cargandoResumen = true;
+      _errorResumen = null;
+    });
+    try {
+      final resumen = await ResumenService.instancia.cargar(idTienda: tienda);
+      // Si mientras tanto se eligió otra tienda, esta respuesta ya no sirve.
+      if (!mounted || tienda != _tiendaDashboard) return;
+      setState(() {
+        _resumen = resumen;
+        _cargandoResumen = false;
+      });
+    } on ServicioException {
+      if (!mounted || tienda != _tiendaDashboard) return;
+      setState(() {
+        _errorResumen = 'No se pudo cargar el resumen';
+        _cargandoResumen = false;
+      });
+    }
   }
 
   Map<String, Producto> get _productosMap => {for (final p in _productos) p.id: p};
@@ -303,7 +337,10 @@ class _AdminScreenState extends State<AdminScreen> {
                           valor: _tiendaDashboard,
                           opciones: [null, for (final t in _tiendas) t.id],
                           etiqueta: (id) => id == null ? 'Todas las tiendas' : _tiendasMap[id]!.nombre,
-                          onChanged: (id) => setState(() => _tiendaDashboard = id),
+                          onChanged: (id) {
+                            setState(() => _tiendaDashboard = id);
+                            _cargarResumen();
+                          },
                         )
                       : null,
                 ),
@@ -330,70 +367,15 @@ class _AdminScreenState extends State<AdminScreen> {
     );
   }
 
-  // Datos derivados del Dashboard: se calculan aquí, no se guardan (F-04).
+  /// El Dashboard solo muestra el resumen que trae ResumenService:
+  /// los totales ya vienen calculados por las vistas de la base (F-04).
   Widget _dashboard() {
-    final hoy = DateTime.now();
-    final tiendas = _tiendasMap;
-    final productos = _productosMap;
-    final inv = _inventario.where((i) => _tiendaDashboard == null || i.idTienda == _tiendaDashboard).toList();
-    final ventas = _ventas.where((v) => _tiendaDashboard == null || v.idTienda == _tiendaDashboard).toList();
-
-    final enRiesgo = inv
-        .where((i) =>
-            i.estado != EstadoStock.disponible &&
-            productos.containsKey(i.idProducto) &&
-            tiendas.containsKey(i.idTienda))
-        .toList()
-      ..sort((a, b) => a.existencias.compareTo(b.existencias));
-
-    // Tienda con más productos en riesgo, para el aviso y el detalle.
-    final porTienda = <String, List<Inventario>>{};
-    for (final i in enRiesgo) {
-      porTienda.putIfAbsent(i.idTienda, () => []).add(i);
-    }
-    String detalleBajo = 'Todo en orden';
-    String? alerta;
-    if (porTienda.isNotEmpty) {
-      final peor = porTienda.entries.reduce((a, b) => a.value.length >= b.value.length ? a : b);
-      final nombre = tiendas[peor.key]?.nombre ?? '';
-      final bajos = peor.value.where((i) => i.estado == EstadoStock.bajo).length;
-      final agotados = peor.value.where((i) => i.estado == EstadoStock.agotado).length;
-      detalleBajo = '${peor.value.length} en $nombre';
-      alerta = '$nombre: $bajos productos en bajo stock y $agotados agotado${agotados == 1 ? '' : 's'}. Revisa el inventario.';
-    }
-
-    final ventasHoy = ventas.where((v) => mismoDia(v.fechaHora, hoy)).toList();
-    final valores = <double>[];
-    final dias = <String>[];
-    for (var d = 6; d >= 0; d--) {
-      final dia = DateTime(hoy.year, hoy.month, hoy.day - d);
-      final total = ventas.where((v) => mismoDia(v.fechaHora, dia)).fold(0, (s, v) => s + v.total);
-      valores.add(total / 1000000);
-      dias.add(d == 0 ? 'Hoy' : _diasCortos[dia.weekday - 1]);
-    }
-
-    final ciudades = _tiendas.map((t) => t.ciudad).toSet().length;
     return DashboardPage(
-      productosRegistrados: _productos.length,
-      productosBajoStock: enRiesgo.length,
-      detalleBajoStock: detalleBajo,
-      ventasDelDia: ventasHoy.fold(0, (s, v) => s + v.total),
-      transaccionesDelDia: ventasHoy.length,
-      numeroTiendas: _tiendaDashboard == null ? _tiendas.length : 1,
-      detalleTiendas: _tiendaDashboard == null ? 'En $ciudades ciudades' : (tiendas[_tiendaDashboard]?.ciudad ?? ''),
-      ventasSemana: valores,
-      diasSemana: dias,
-      pocoInventario: [
-        for (final i in enRiesgo.take(6))
-          ItemPocoInventario(
-            producto: productos[i.idProducto]?.nombre ?? '',
-            tienda: tiendas[i.idTienda]?.nombre ?? '',
-            existencias: i.existencias,
-            minimo: i.minimo,
-            estado: i.estado,
-          ),
-      ],
-      mensajeAlerta: alerta,
+      resumen: _resumen,
+      cargando: _cargandoResumen,
+      error: _errorResumen,
+      ciudadFiltrada: _tiendaDashboard == null ? null : _tiendasMap[_tiendaDashboard]?.ciudad,
+      onReintentar: _cargarResumen,
       onVerInventario: () => setState(() {
         _indice = 1;
         if (_tiendaDashboard != null) _tiendaInventario = _tiendaDashboard!;

@@ -4,7 +4,7 @@
 - ID: TASK-006
 - Plan asociado: [PLAN-006](../plans/ventas-plan.md)
 - Specs asociadas: [F-02](../../docs/specs/F-02-registrar-venta.md), [F-10](../../docs/specs/F-10-historial-de-ventas.md), [F-11](../../docs/specs/F-11-mis-ventas.md)
-- Responsable: Santiago Sierra
+- Responsables: Santiago Sierra (tareas 1, 3 a 6) y Jeanfer Rivera (tarea 2)
 - Rama: `ventas` (desde `main` con base y auth mergeados)
 - Fecha: 2026-11-28
 - Estado general: NOT_STARTED
@@ -37,18 +37,20 @@
 - Commit: `feat(sql): crea la funcion registrar_venta`
 
 ### - [ ] Tarea 2: Modelos de venta
-- Archivos: `lib/models/venta.dart`, `detalle_venta.dart`, `item_carrito.dart`, `test/models/venta_test.dart` (crear), `test/models/item_carrito_test.dart`
+- Responsable: Jeanfer Rivera
+- Archivos: `lib/models/venta.dart`, `detalle_venta.dart`, `test/models/venta_test.dart` (crear)
 - Acciones:
-  - [ ] 1. `Venta.fromMap` con detalles y `nombreCajero`; `DetalleVenta.fromMap`.
-  - [ ] 2. `ItemCarrito.toMap()` → `{id_producto, cantidad}`.
-  - [ ] 3. Pruebas.
+  - [ ] 1. `Venta.fromMap` con detalles y `nombreCajero` (del join `usuario(nombre_completo)`); fecha UTC → hora local.
+  - [ ] 2. `DetalleVenta.fromMap` (nombre del join `producto(nombre_producto)`; números de la base `num` → `int`).
+  - [ ] 3. Pruebas: venta con tres detalles (F-02 CA-3), fecha local y venta sin detalles.
 - Verificación:
   - [ ] `flutter test test/models` en verde.
 - Commit: `feat(models): agrega fromMap a Venta y DetalleVenta`
 
 ### - [ ] Tarea 3: VentaService con Supabase
-- Archivos: `lib/services/venta_service.dart`, `test/services/venta_service_test.dart` (borrar)
+- Archivos: `lib/services/venta_service.dart`, `lib/models/item_carrito.dart`, `test/models/item_carrito_test.dart`, `test/services/venta_service_test.dart` (borrar)
 - Acciones:
+  - [ ] 0. `ItemCarrito.toMap()` → `{id_producto, cantidad}` y su prueba.
   - [ ] 1. `registrar` con `rpc('registrar_venta')`; sin stock → "No hay existencias suficientes para completar la venta".
   - [ ] 2. `listar` y `deUsuario` con detalles, producto y cajero.
   - [ ] 3. Quitar `siguienteNumero`.

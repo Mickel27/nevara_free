@@ -11,6 +11,10 @@ class TarjetaEstadistica extends StatelessWidget {
   /// Pinta el ícono y el detalle en ámbar (por ejemplo, bajo stock).
   final bool alerta;
 
+  /// Mientras se cargan los datos de Supabase muestra "—" en el valor
+  /// y "Cargando…" en el detalle, sin cambiar el tamaño de la tarjeta (F-04).
+  final bool cargando;
+
   const TarjetaEstadistica({
     super.key,
     required this.icono,
@@ -18,11 +22,13 @@ class TarjetaEstadistica extends StatelessWidget {
     required this.valor,
     required this.detalle,
     this.alerta = false,
+    this.cargando = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = alerta ? AppColors.statusAmberText : AppColors.primary;
+    final enAlerta = alerta && !cargando;
+    final color = enAlerta ? AppColors.statusAmberText : AppColors.primary;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -36,7 +42,7 @@ class TarjetaEstadistica extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: alerta ? AppColors.statusAmberBg : const Color(0xFFECFDF5),
+              color: enAlerta ? AppColors.statusAmberBg : const Color(0xFFECFDF5),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(icono, color: color, size: 22),
@@ -49,12 +55,15 @@ class TarjetaEstadistica extends StatelessWidget {
                 Text(titulo, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                 const SizedBox(height: 2),
                 Text(
-                  valor,
+                  cargando ? '—' : valor,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                 ),
-                Text(detalle, style: TextStyle(fontSize: 12, color: color)),
+                Text(
+                  cargando ? 'Cargando…' : detalle,
+                  style: TextStyle(fontSize: 12, color: cargando ? AppColors.textSecondary : color),
+                ),
               ],
             ),
           ),
