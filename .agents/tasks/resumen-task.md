@@ -17,7 +17,7 @@
 ## Resumen de Progreso
 - [x] Tarea 1: Vistas del resumen
 - [x] Tarea 2: Modelo Resumen
-- [ ] Tarea 3: ResumenService
+- [x] Tarea 3: ResumenService
 - [ ] Tarea 4: Dashboard con datos reales
 - [ ] Tarea 5: Cierre de la entrega
 
@@ -25,7 +25,7 @@
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Vistas del resumen
+### - [x] Tarea 1: Vistas del resumen
 - Archivos: `supabase/08_resumen.sql` (crear)
 - Acciones:
   - [x] 1. Vista `ventas_por_dia` (tienda, día, cantidad de ventas, total).
@@ -45,16 +45,16 @@
   - [x] `flutter test test/models/resumen_test.dart` en verde.
 - Commit: `feat(models): agrega el modelo Resumen`
 
-### - [ ] Tarea 3: ResumenService
+### - [x] Tarea 3: ResumenService
 - Archivos: `lib/services/resumen_service.dart` (crear)
 - Acciones:
-  - [ ] 1. `cargar({String? idTienda})`: lee las vistas, cuenta productos activos y tiendas.
-  - [ ] 2. Errores con `mensajeDeError`.
+  - [x] 1. `cargar({String? idTienda})`: lee las vistas, cuenta productos activos y tiendas.
+  - [x] 2. Errores con `mensajeDeError`.
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega ResumenService`
 
-### - [ ] Tarea 4: Dashboard con datos reales
+### - [] Tarea 4: Dashboard con datos reales
 - Archivos: `lib/pages/dashboard_page.dart`, `lib/widgets/grafico_ventas_semana.dart`, `lib/widgets/tarjeta_estadistica.dart`, `lib/screens/admin_screen.dart`
 - Acciones:
   - [ ] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`.
