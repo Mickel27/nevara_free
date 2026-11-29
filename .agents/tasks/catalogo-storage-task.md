@@ -17,7 +17,7 @@
 ## Resumen de Progreso
 - [x] Tarea 1: Bucket de fotos
 - [x] Tarea 2: Modelos del catálogo
-- [ ] Tarea 3: FotoService
+- [x] Tarea 3: FotoService
 - [ ] Tarea 4: CatalogoService con Supabase
 - [ ] Tarea 5: Foto en el formulario de producto
 - [ ] Tarea 6: Foto en la tarjeta de producto
@@ -46,13 +46,13 @@
   - [x] `flutter test test/models/producto_test.dart` en verde.
 - Commit: `feat(models): agrega fromMap y foto a los modelos del catalogo`
 
-### - [ ] Tarea 3: FotoService
+### - [x] Tarea 3: FotoService
 - Archivos: `lib/services/foto_service.dart` (crear)
 - Acciones:
-  - [ ] 1. `subir(XFile)` con `uploadBinary` y nombre `<milisegundos>_<nombre>`.
-  - [ ] 2. `urlPublica(String ruta)` con `getPublicUrl`.
+  - [x] 1. `subir(XFile)` con `uploadBinary` y nombre `<milisegundos>_<nombre>`.
+  - [x] 2. `urlPublica(String ruta)` con `getPublicUrl`.
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega FotoService para subir fotos a Storage`
 
 ### - [ ] Tarea 4: CatalogoService con Supabase
