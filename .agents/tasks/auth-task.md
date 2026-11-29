@@ -7,7 +7,7 @@
 - Responsable: Santiago Samboni
 - Rama: `auth` (desde `main` con la base ya mergeada)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: IN_PROGRESS
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -15,82 +15,82 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Trigger de usuario nuevo
-- [ ] Tarea 2: Usuario.fromMap
-- [ ] Tarea 3: AuthService con Supabase Auth
-- [ ] Tarea 4: AuthGate
-- [ ] Tarea 5: Inicio de sesión real
-- [ ] Tarea 6: Registro de cajero
+- [x] Tarea 1: Trigger de usuario nuevo
+- [x] Tarea 2: Usuario.fromMap
+- [x] Tarea 3: AuthService con Supabase Auth
+- [x] Tarea 4: AuthGate
+- [x] Tarea 5: Inicio de sesión real
+- [x] Tarea 6: Registro de cajero
 - [ ] Tarea 7: Cerrar sesión y limpieza
 
 ---
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Trigger de usuario nuevo
+### - [x] Tarea 1: Trigger de usuario nuevo
 - Archivos: `supabase/04_auth.sql` (crear)
 - Acciones:
-  - [ ] 1. Función `crear_usuario_nuevo()` (`security definer`) que inserta en `usuario` el id, el correo, `nombre_completo` e `id_tienda` de `raw_user_meta_data`, con rol `cajero`.
-  - [ ] 2. Trigger `after insert on auth.users`.
-  - [ ] 3. Comentario con los pasos para crear las cuentas demo en Authentication y el `update usuario set rol = 'administrador', id_tienda = null` para la del admin.
+  - [x] 1. Función `crear_usuario_nuevo()` (`security definer`) que inserta en `usuario` el id, el correo, `nombre_completo` e `id_tienda` de `raw_user_meta_data`, con rol `cajero`.
+  - [x] 2. Trigger `after insert on auth.users`.
+  - [x] 3. Comentario con los pasos para crear las cuentas demo en Authentication y los `insert` que les crean su fila en `usuario` (admin sin tienda, cajero de Sede Norte).
 - Verificación:
-  - [ ] Al crear un usuario desde el panel de Auth aparece su fila en `usuario`.
+  - [x] Las cuentas demo aparecen en `usuario` con su rol; el trigger con tienda se prueba en la Tarea 6.
 - Commit: `feat(sql): crea el trigger que registra el usuario al crear la cuenta`
 
-### - [ ] Tarea 2: Usuario.fromMap
+### - [x] Tarea 2: Usuario.fromMap
 - Archivos: `lib/models/usuario.dart`, `test/models/usuario_test.dart` (crear)
 - Acciones:
-  - [ ] 1. `factory Usuario.fromMap`: rol desde texto, `id_tienda` nulo para el admin, ids como `String`.
-  - [ ] 2. Pruebas: admin sin tienda y cajero con tienda.
+  - [x] 1. `factory Usuario.fromMap`: rol desde texto, `id_tienda` nulo para el admin, ids como `String`.
+  - [x] 2. Pruebas: admin sin tienda y cajero con tienda.
 - Verificación:
-  - [ ] `flutter test test/models/usuario_test.dart` en verde.
+  - [x] `flutter test test/models/usuario_test.dart` en verde.
 - Commit: `feat(models): agrega fromMap a Usuario`
 
-### - [ ] Tarea 3: AuthService con Supabase Auth
+### - [x] Tarea 3: AuthService con Supabase Auth
 - Archivos: `lib/services/auth_service.dart`, `test/services/auth_service_test.dart` (borrar)
 - Acciones:
-  - [ ] 1. `iniciarSesion`, `registrar`, `entrarDemo`, `cargarUsuarioActual`, `cambios` y `cerrarSesion` según el plan.
-  - [ ] 2. Errores con `mensajeDeError` lanzados como `ServicioException`.
-  - [ ] 3. Usuario inactivo: cerrar sesión y lanzar "Tu cuenta está inactiva".
+  - [x] 1. `iniciarSesion`, `registrar`, `entrarDemo`, `cargarUsuarioActual`, `cambios` y `cerrarSesion` según el plan.
+  - [x] 2. Errores con `mensajeDeError` lanzados como `ServicioException`.
+  - [x] 3. Usuario inactivo: cerrar sesión y lanzar "Tu cuenta está inactiva".
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): conecta AuthService con Supabase Auth`
 
-### - [ ] Tarea 4: AuthGate
+### - [x] Tarea 4: AuthGate
 - Archivos: `lib/auth_gate.dart` (crear), `lib/main.dart`
 - Acciones:
-  - [ ] 1. `StreamBuilder` sobre `AuthService.cambios`: sin sesión → `LoginScreen`.
-  - [ ] 2. Con sesión → `FutureBuilder` de `cargarUsuarioActual()` → `AdminScreen` o `CajeroScreen`, con indicador de carga.
-  - [ ] 3. `main.dart`: `home: const AuthGate()`.
+  - [x] 1. `StreamBuilder` sobre `AuthService.cambios`: sin sesión → `LoginScreen`.
+  - [x] 2. Con sesión → `FutureBuilder` de `cargarUsuarioActual()` → `AdminScreen` o `CajeroScreen`, con indicador de carga.
+  - [x] 3. `main.dart`: `home: const AuthGate()`.
 - Verificación:
-  - [ ] F-01 CA-6: cerrar el navegador sin cerrar sesión y volver a abrir entra directo.
+  - [x] F-01 CA-6: cerrar el navegador sin cerrar sesión y volver a abrir entra directo.
 - Commit: `feat(auth): agrega AuthGate para decidir la pantalla segun la sesion y el rol`
 
-### - [ ] Tarea 5: Inicio de sesión real
+### - [x] Tarea 5: Inicio de sesión real
 - Archivos: `lib/screens/login_screen.dart`, `lib/pages/login_page.dart`
 - Acciones:
-  - [ ] 1. `LoginScreen` usa el nuevo `AuthService` y ya no navega con rutas.
-  - [ ] 2. Botones demo con las cuentas demo de Auth.
-  - [ ] 3. Enlace "Crear cuenta" en `LoginPage`.
+  - [x] 1. `LoginScreen` usa el nuevo `AuthService` y ya no navega con rutas.
+  - [x] 2. Botones demo con las cuentas demo de Auth.
+  - [x] 3. Enlace "Crear cuenta" en `LoginPage`.
 - Verificación:
-  - [ ] F-01 CA-1 a CA-4 contra Supabase.
+  - [x] F-01 CA-1 a CA-4 contra Supabase.
 - Commit: `feat(auth): conecta el inicio de sesion con Supabase`
 
-### - [ ] Tarea 6: Registro de cajero
+### - [x] Tarea 6: Registro de cajero
 - Archivos: `lib/pages/registro_page.dart`, `lib/screens/registro_screen.dart` (crear), `lib/routes/app_routes.dart`
 - Acciones:
-  - [ ] 1. `RegistroPage` sin Scaffold con nombre, correo, contraseña, confirmación y tienda.
-  - [ ] 2. `RegistroScreen` carga tiendas, valida, llama `registrar` y maneja cargando y error.
-  - [ ] 3. Ruta `/registro`.
+  - [x] 1. `RegistroPage` sin Scaffold con nombre, correo, contraseña, confirmación y tienda.
+  - [x] 2. `RegistroScreen` carga tiendas, valida, llama `registrar` y maneja cargando y error.
+  - [x] 3. Ruta `/registro`.
 - Verificación:
-  - [ ] F-12 CA-1 a CA-5 contra Supabase.
+  - [x] F-12 CA-1 a CA-5 contra Supabase.
 - Commit: `feat(auth): agrega la pantalla de registro de cajero`
 
-### - [ ] Tarea 7: Cerrar sesión y limpieza
+### - [x] Tarea 7: Cerrar sesión y limpieza
 - Archivos: `lib/screens/admin_screen.dart`, `lib/screens/cajero_screen.dart`
 - Acciones:
-  - [ ] 1. `cerrarSesion` con `await`; el `AuthGate` vuelve al login.
+  - [x] 1. `cerrarSesion` con `await`; el `AuthGate` vuelve al login.
 - Verificación:
-  - [ ] F-01 CA-5: cerrar sesión y "atrás" no vuelve a la app.
-  - [ ] `flutter analyze` sin problemas.
+  - [x] F-01 CA-5: cerrar sesión y "atrás" no vuelve a la app.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `fix(auth): cierra sesion con Supabase desde admin y cajero`
