@@ -53,16 +53,22 @@ class Resumen {
   /// Ordenados de menos a más existencias.
   final List<FilaBajoStock> bajoStock;
 
+  /// Total vendido en los 7 días anteriores a [semana], para la variación.
+  final int totalSemanaAnterior;
+
   const Resumen({
     required this.productosRegistrados,
     required this.numeroTiendas,
     required this.numeroCiudades,
     required this.semana,
     required this.bajoStock,
+    this.totalSemanaAnterior = 0,
   });
 
   /// Arma el resumen con las filas de las vistas. [hoy] se recibe
   /// como parámetro para poder probarlo con una fecha fija.
+  /// [filasVentas] trae los últimos 14 días: los 7 más recientes son la
+  /// semana y los 7 anteriores sirven para la variación.
   factory Resumen.desdeFilas({
     required int productosRegistrados,
     required int numeroTiendas,
@@ -91,6 +97,11 @@ class Resumen {
       ));
     }
 
+    var totalSemanaAnterior = 0;
+    for (var d = 13; d >= 7; d--) {
+      totalSemanaAnterior += totales[_clave(DateTime(hoy.year, hoy.month, hoy.day - d))] ?? 0;
+    }
+
     final bajoStock = filasBajoStock.map(FilaBajoStock.fromMap).toList()
       ..sort((a, b) => a.existencias.compareTo(b.existencias));
 
@@ -100,6 +111,7 @@ class Resumen {
       numeroCiudades: numeroCiudades,
       semana: semana,
       bajoStock: bajoStock,
+      totalSemanaAnterior: totalSemanaAnterior,
     );
   }
 
@@ -113,6 +125,18 @@ class Resumen {
 
   /// Totales de la semana en millones, para la gráfica.
   List<double> get semanaEnMillones => [for (final v in semana) v.total / 1000000];
+
+  int get totalSemana => semana.fold(0, (suma, v) => suma + v.total);
+
+  /// Por ejemplo "+8,4% vs. semana anterior" (F-04, paso 3).
+  /// Null si la semana anterior no tuvo ventas: no hay contra qué comparar.
+  String? get variacionSemanal {
+    if (totalSemanaAnterior == 0) return null;
+    final porcentaje = (totalSemana - totalSemanaAnterior) / totalSemanaAnterior * 100;
+    final signo = porcentaje >= 0 ? '+' : '−';
+    final texto = porcentaje.abs().toStringAsFixed(1).replaceAll('.', ',');
+    return '$signo$texto% vs. semana anterior';
+  }
 
   /// Tienda con más productos en riesgo (null si todo está en orden).
   MapEntry<String, List<FilaBajoStock>>? get _tiendaMasAfectada {

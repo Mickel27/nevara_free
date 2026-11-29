@@ -5,7 +5,7 @@
 - Plan asociado: [PLAN-007](../plans/resumen-plan.md)
 - Specs asociadas: [F-04](../../docs/specs/F-04-resumen-de-la-cadena.md)
 - Responsable: Jeanfer Rivera
-- Rama: `resumen` (desde `main` con inventario y ventas mergeados)
+- Rama: `resumen` (desde `main` con base, auth y catálogo mergeados)
 - Fecha: 2026-11-28
 - Estado general: EN PROGRESO
 
@@ -54,13 +54,16 @@
   - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega ResumenService`
 
-### - [] Tarea 4: Dashboard con datos reales
-- Archivos: `lib/pages/dashboard_page.dart`, `lib/widgets/grafico_ventas_semana.dart`, `lib/widgets/tarjeta_estadistica.dart`, `lib/screens/admin_screen.dart`
+### - [ ] Tarea 4: Dashboard con datos reales
+- Archivos: `lib/pages/dashboard_page.dart`, `lib/widgets/grafico_ventas_semana.dart`, `lib/widgets/tarjeta_estadistica.dart`, `lib/screens/admin_screen.dart`, `lib/models/resumen.dart`, `lib/services/resumen_service.dart`, `test/models/resumen_test.dart`
 - Acciones:
-  - [ ] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`.
-  - [ ] 2. `AdminScreen` llama a `ResumenService.cargar` al entrar y al cambiar de tienda.
+  - [ ] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`; deja de calcular en `build`; `EstadoError` con reintentar.
+  - [ ] 2. `TarjetaEstadistica` con `cargando` ("—" y "Cargando…"); `GraficoVentasSemana` recibe los días del `Resumen` y muestra la variación.
+  - [ ] 3. `Resumen` con la variación frente a la semana anterior (14 días en `ResumenService`) y sus pruebas.
+  - [ ] 4. `AdminScreen` llama a `ResumenService.cargar` al entrar, al cambiar de tienda y después de cada acción.
 - Verificación:
-  - [ ] F-04 CA-1 a CA-6 contra Supabase.
+  - [ ] `flutter analyze` sin problemas y `flutter test test/models/resumen_test.dart` en verde.
+  - [ ] F-04 CA-1 a CA-6 contra Supabase (las ventas salen en $0 hasta que exista `registrar_venta`).
 - Commit: `feat(pages): conecta el dashboard con el resumen de Supabase`
 
 ### - [ ] Tarea 5: Cierre de la entrega

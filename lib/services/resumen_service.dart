@@ -16,11 +16,12 @@ class ResumenService {
   /// [hoy] solo se usa para probar con una fecha fija.
   Future<Resumen> cargar({String? idTienda, DateTime? hoy}) async {
     final fecha = hoy ?? DateTime.now();
-    final desde = DateTime(fecha.year, fecha.month, fecha.day - 6);
+    // 14 días: esta semana y la anterior, para la variación (F-04).
+    final desde = DateTime(fecha.year, fecha.month, fecha.day - 13);
     final tienda = idTienda == null ? null : int.tryParse(idTienda) ?? idTienda;
 
     try {
-      // Ventas de los últimos 7 días (vista ventas_por_dia)
+      // Ventas de los últimos 14 días (vista ventas_por_dia)
       var consultaVentas = _db.from('ventas_por_dia').select().gte('dia', _fecha(desde));
       // Productos en riesgo (vista productos_bajo_stock)
       var consultaBajoStock = _db.from('productos_bajo_stock').select();
