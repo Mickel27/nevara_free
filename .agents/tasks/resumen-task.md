@@ -7,7 +7,7 @@
 - Responsable: Jeanfer Rivera
 - Rama: `resumen` (desde `main` con inventario y ventas mergeados)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: EN PROGRESO
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -15,9 +15,9 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Vistas del resumen
-- [ ] Tarea 2: Modelo Resumen
-- [ ] Tarea 3: ResumenService
+- [x] Tarea 1: Vistas del resumen
+- [x] Tarea 2: Modelo Resumen
+- [x] Tarea 3: ResumenService
 - [ ] Tarea 4: Dashboard con datos reales
 - [ ] Tarea 5: Cierre de la entrega
 
@@ -25,36 +25,36 @@
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Vistas del resumen
+### - [x] Tarea 1: Vistas del resumen
 - Archivos: `supabase/08_resumen.sql` (crear)
 - Acciones:
-  - [ ] 1. Vista `ventas_por_dia` (tienda, día, cantidad de ventas, total).
-  - [ ] 2. Vista `productos_bajo_stock` (tienda, producto, stock, mínimo, estado), solo productos activos.
-  - [ ] 3. `with (security_invoker = on)` en ambas.
+  - [x] 1. Vista `ventas_por_dia` (tienda, día, cantidad de ventas, total).
+  - [x] 2. Vista `productos_bajo_stock` (tienda, producto, stock, mínimo, estado), solo productos activos.
+  - [x] 3. `with (security_invoker = on)` en ambas.
 - Verificación:
-  - [ ] `select * from productos_bajo_stock` muestra Huevos, Tomate, Agua y Pan de Sede Norte.
+  - [x] `select * from productos_bajo_stock` muestra Huevos, Tomate, Agua y Pan de Sede Norte.
 - Commit: `feat(sql): crea las vistas del resumen de la cadena`
 
-### - [ ] Tarea 2: Modelo Resumen
+### - [x] Tarea 2: Modelo Resumen
 - Archivos: `lib/models/resumen.dart` (crear), `test/models/resumen_test.dart` (crear)
 - Acciones:
-  - [ ] 1. Clase `Resumen` con los indicadores, las ventas por día y la lista de bajo stock.
-  - [ ] 2. Constructor que arma el resumen a partir de las filas de las vistas.
-  - [ ] 3. Pruebas.
+  - [x] 1. Clase `Resumen` con los indicadores, las ventas por día y la lista de bajo stock.
+  - [x] 2. Constructor que arma el resumen a partir de las filas de las vistas.
+  - [x] 3. Pruebas.
 - Verificación:
-  - [ ] `flutter test test/models/resumen_test.dart` en verde.
+  - [x] `flutter test test/models/resumen_test.dart` en verde.
 - Commit: `feat(models): agrega el modelo Resumen`
 
-### - [ ] Tarea 3: ResumenService
+### - [x] Tarea 3: ResumenService
 - Archivos: `lib/services/resumen_service.dart` (crear)
 - Acciones:
-  - [ ] 1. `cargar({String? idTienda})`: lee las vistas, cuenta productos activos y tiendas.
-  - [ ] 2. Errores con `mensajeDeError`.
+  - [x] 1. `cargar({String? idTienda})`: lee las vistas, cuenta productos activos y tiendas.
+  - [x] 2. Errores con `mensajeDeError`.
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega ResumenService`
 
-### - [ ] Tarea 4: Dashboard con datos reales
+### - [] Tarea 4: Dashboard con datos reales
 - Archivos: `lib/pages/dashboard_page.dart`, `lib/widgets/grafico_ventas_semana.dart`, `lib/widgets/tarjeta_estadistica.dart`, `lib/screens/admin_screen.dart`
 - Acciones:
   - [ ] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`.

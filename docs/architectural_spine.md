@@ -83,7 +83,9 @@ flowchart LR
 
 ### AD-09 · Solo usuarios con sesión
 
-- **Regla:** todas las tablas tienen RLS activo con políticas `to authenticated`; sin sesión, la API no deja leer ni escribir. Subir fotos al bucket también exige sesión; verlas es público.
+### AD-09 · Solo usuarios con sesión
+
+- **Regla:** todas las tablas tienen RLS activo con políticas `to authenticated`; sin sesión, la API no deja leer ni escribir. Subir fotos al bucket también exige sesión; verlas es público. Única excepción: la tabla `tienda` se puede leer sin sesión, porque el registro de cajero (F-12) muestra la lista de tiendas antes de que la persona tenga cuenta; son nombres y ciudades de las sedes, no datos privados.
 - **Evita:** que cualquiera con la publishable key lea o modifique los datos de la cadena.
 
 ### AD-10 · Errores traducidos en un solo lugar
@@ -100,4 +102,5 @@ flowchart LR
 ## Historial
 
 - 0.2.0 · 2026-11-28 · Se integra Storage (fotos de producto) y RLS para usuarios con sesión; registro de usuarios; ventas y reposiciones como funciones SQL; llaves en `env.json`; nuevas invariantes AD-09 y AD-10.
+- 0.2.1 · 2026-11-28 · AD-09: excepción de lectura de `tienda` sin sesión para el registro de cajero.
 - 0.1.0 · 2026-11-07 · Primera versión.
