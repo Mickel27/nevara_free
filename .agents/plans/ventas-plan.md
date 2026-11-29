@@ -73,6 +73,7 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | `Venta.fromMap` con detalles y cajero | unit test | `test/models/venta_test.dart` |
 | `ItemCarrito` total y `toMap` | unit test | `test/models/item_carrito_test.dart` |
+| `TarjetaProducto` con foto, sin foto y agotada, sin `mock_data` | widget test | `test/widgets/tarjeta_producto_test.dart` |
 | F-02 (Leche 30 → 27), F-10, F-11 | manual contra Supabase | — |
 
 ## Calidad y Riesgos
@@ -83,3 +84,4 @@ sequenceDiagram
 ## Historial
 - 2026-11-28 · Primera versión.
 - 2026-11-29 · Los modelos `Venta` y `DetalleVenta` (tarea 2) pasan a Jeanfer Rivera; `ItemCarrito.toMap` pasa a la tarea 3.
+- 2026-11-29 · La prueba de `TarjetaProducto` sin datos en memoria (antes en el cierre de TASK-007) pasa a Santiago Sierra como tarea 7.

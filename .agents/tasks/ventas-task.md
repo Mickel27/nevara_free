@@ -4,7 +4,7 @@
 - ID: TASK-006
 - Plan asociado: [PLAN-006](../plans/ventas-plan.md)
 - Specs asociadas: [F-02](../../docs/specs/F-02-registrar-venta.md), [F-10](../../docs/specs/F-10-historial-de-ventas.md), [F-11](../../docs/specs/F-11-mis-ventas.md)
-- Responsables: Santiago Sierra (tareas 1, 3 a 6) y Jeanfer Rivera (tarea 2)
+- Responsables: Santiago Sierra (tareas 1, 3 a 7) y Jeanfer Rivera (tarea 2)
 - Rama: `ventas` (desde `main` con base y auth mergeados)
 - Fecha: 2026-11-28
 - Estado general: NOT_STARTED
@@ -16,11 +16,12 @@
 
 ## Resumen de Progreso
 - [ ] Tarea 1: Función registrar_venta
-- [ ] Tarea 2: Modelos de venta
+- [x] Tarea 2: Modelos de venta
 - [ ] Tarea 3: VentaService con Supabase
 - [ ] Tarea 4: Carga y errores en CajeroScreen
 - [ ] Tarea 5: Confirmar venta contra Supabase
 - [ ] Tarea 6: Historial y Mis ventas con el cajero real
+- [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
 
 ---
 
@@ -36,15 +37,15 @@
   - [ ] En el SQL Editor una venta válida descuenta el stock y una sin stock no guarda nada.
 - Commit: `feat(sql): crea la funcion registrar_venta`
 
-### - [ ] Tarea 2: Modelos de venta
+### - [x] Tarea 2: Modelos de venta
 - Responsable: Jeanfer Rivera
 - Archivos: `lib/models/venta.dart`, `detalle_venta.dart`, `test/models/venta_test.dart` (crear)
 - Acciones:
-  - [ ] 1. `Venta.fromMap` con detalles y `nombreCajero` (del join `usuario(nombre_completo)`); fecha UTC → hora local.
-  - [ ] 2. `DetalleVenta.fromMap` (nombre del join `producto(nombre_producto)`; números de la base `num` → `int`).
-  - [ ] 3. Pruebas: venta con tres detalles (F-02 CA-3), fecha local y venta sin detalles.
+  - [x] 1. `Venta.fromMap` con detalles y `nombreCajero` (del join `usuario(nombre_completo)`); fecha UTC → hora local.
+  - [x] 2. `DetalleVenta.fromMap` (nombre del join `producto(nombre_producto)`; números de la base `num` → `int`).
+  - [x] 3. Pruebas: venta con tres detalles (F-02 CA-3), fecha local y venta sin detalles.
 - Verificación:
-  - [ ] `flutter test test/models` en verde.
+  - [x] `flutter test test/models` en verde.
 - Commit: `feat(models): agrega fromMap a Venta y DetalleVenta`
 
 ### - [ ] Tarea 3: VentaService con Supabase
@@ -82,3 +83,12 @@
 - Verificación:
   - [ ] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
 - Commit: `feat(pages): muestra el historial y mis ventas desde Supabase`
+
+### - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
+- Archivos: `test/widgets/tarjeta_producto_test.dart`
+- Acciones:
+  - [ ] 1. Crear el `Producto` dentro de la prueba en vez de usar `lib/data/mock_data.dart`, que se borra en el cierre.
+  - [ ] 2. Casos: producto con foto (`urlFoto`), sin foto (muestra el ícono) y agotado (no se puede agregar).
+- Verificación:
+  - [ ] `flutter test test/widgets/tarjeta_producto_test.dart` en verde y el archivo no importa `mock_data.dart`.
+- Commit: `test(widgets): prueba la tarjeta de producto sin datos en memoria`
