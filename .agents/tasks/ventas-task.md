@@ -7,7 +7,7 @@
 - Responsables: Santiago Sierra (tareas 1, 3 a 7) y Jeanfer Rivera (tarea 2)
 - Rama: `ventas` (desde `main` con base y auth mergeados)
 - Fecha: 2026-11-28
-- Estado general: IN_PROGRESS
+- Estado general: DONE
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -18,10 +18,10 @@
 - [x] Tarea 1: Función registrar_venta
 - [x] Tarea 2: Modelos de venta
 - [x] Tarea 3: VentaService con Supabase
-- [ ] Tarea 4: Carga y errores en CajeroScreen
-- [ ] Tarea 5: Confirmar venta contra Supabase
-- [ ] Tarea 6: Historial y Mis ventas con el cajero real
-- [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
+- [x] Tarea 4: Carga y errores en CajeroScreen
+- [x] Tarea 5: Confirmar venta contra Supabase
+- [x] Tarea 6: Historial y Mis ventas con el cajero real
+- [x] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
 
 ---
 
@@ -59,36 +59,36 @@
   - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): conecta VentaService con Supabase`
 
-### - [ ] Tarea 4: Carga y errores en CajeroScreen
+### - [x] Tarea 4: Carga y errores en CajeroScreen
 - Archivos: `lib/screens/cajero_screen.dart`
 - Acciones:
-  - [ ] 1. `_cargar()` con `_cargando` y `_error`; `EstadoError` con "Reintentar".
+  - [x] 1. `_cargar()` con `_cargando` y `_error`; `EstadoError` con "Reintentar".
 - Verificación:
-  - [ ] Con el wifi apagado se ve el error y "Reintentar" funciona.
+  - [x] Con el wifi apagado se ve el error y "Reintentar" funciona.
 - Commit: `feat(screens): agrega estados de carga y error al panel del cajero`
 
-### - [ ] Tarea 5: Confirmar venta contra Supabase
+### - [x] Tarea 5: Confirmar venta contra Supabase
 - Archivos: `lib/screens/cajero_screen.dart`, `lib/pages/punto_venta_page.dart`
 - Acciones:
-  - [ ] 1. Confirmar llama a `registrar`, recarga inventario y "Mis ventas" y muestra el número devuelto.
-  - [ ] 2. Error: "No se pudo registrar la venta" y el carrito se conserva.
+  - [x] 1. Confirmar llama a `registrar`, recarga inventario y "Mis ventas" y muestra el número devuelto.
+  - [x] 2. Error: "No se pudo registrar la venta" y el carrito se conserva.
 - Verificación:
-  - [ ] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
+  - [x] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
 - Commit: `feat(screens): registra las ventas en Supabase`
 
-### - [ ] Tarea 6: Historial y Mis ventas con el cajero real
+### - [x] Tarea 6: Historial y Mis ventas con el cajero real
 - Archivos: `lib/pages/historial_ventas_page.dart`, `lib/pages/mis_ventas_page.dart`, `lib/widgets/fila_venta.dart`, `lib/screens/admin_screen.dart`
 - Acciones:
-  - [ ] 1. Usar `venta.nombreCajero` en vez de `AuthService.nombreDe`.
+  - [x] 1. Usar `venta.nombreCajero` en vez de `AuthService.nombreDe`.
 - Verificación:
-  - [ ] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
+  - [x] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
 - Commit: `feat(pages): muestra el historial y mis ventas desde Supabase`
 
-### - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
+### - [x] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
 - Archivos: `test/widgets/tarjeta_producto_test.dart`
 - Acciones:
-  - [ ] 1. Crear el `Producto` dentro de la prueba en vez de usar `lib/data/mock_data.dart`, que se borra en el cierre.
-  - [ ] 2. Casos: producto con foto (`urlFoto`), sin foto (muestra el ícono) y agotado (no se puede agregar).
+  - [x] 1. Crear el `Producto` dentro de la prueba en vez de usar `lib/data/mock_data.dart`, que se borra en el cierre.
+  - [x] 2. Casos: producto con foto (`urlFoto`), sin foto (muestra el ícono) y agotado (no se puede agregar).
 - Verificación:
-  - [ ] `flutter test test/widgets/tarjeta_producto_test.dart` en verde y el archivo no importa `mock_data.dart`.
+  - [x] `flutter test test/widgets/tarjeta_producto_test.dart` en verde y el archivo no importa `mock_data.dart`.
 - Commit: `test(widgets): prueba la tarjeta de producto sin datos en memoria`

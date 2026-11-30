@@ -60,8 +60,6 @@ class MisVentasPage extends StatelessWidget {
                             itemCount: ventas.length,
                             itemBuilder: (context, i) => FilaVenta(
                               venta: ventas[i],
-                              cajero: '',
-                              tienda: '',
                               mostrarCajeroYTienda: false,
                               soloHora: true,
                             ),

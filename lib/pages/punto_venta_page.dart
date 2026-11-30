@@ -100,7 +100,8 @@ class PuntoVentaPage extends StatelessWidget {
                   itemBuilder: (context, i) {
                     final p = productos[i];
                     final inv = inventarioPorProducto[p.id]!;
-                    final puedeAgregar = _cantidadEnCarrito(p.id) < inv.existencias;
+                    // Mientras se registra la venta no se agregan productos.
+                    final puedeAgregar = !registrando && _cantidadEnCarrito(p.id) < inv.existencias;
                     return TarjetaProducto(
                       producto: p,
                       categoria: nombresCategoria[p.idCategoria] ?? '',

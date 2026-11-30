@@ -4,6 +4,7 @@ import '../models/venta.dart';
 import '../theme/app_colors.dart';
 import '../utils/formato.dart';
 import '../widgets/buscador.dart';
+import '../widgets/estado_error.dart';
 import '../widgets/estado_vacio.dart';
 import '../widgets/fila_venta.dart';
 import '../widgets/selector.dart';
@@ -14,7 +15,6 @@ class HistorialVentasPage extends StatelessWidget {
   final int cantidad;
   final int total;
   final int promedio;
-  final Map<String, String> nombresCajero;
   final List<Tienda> tiendas;
   final String? tiendaSeleccionada;
 
@@ -22,6 +22,13 @@ class HistorialVentasPage extends StatelessWidget {
   final int diasAtras;
   final List<int> opcionesDias;
   final String Function(int) etiquetaDia;
+
+  /// Mientras se piden las ventas, o si fallaron, la tabla muestra el
+  /// indicador o "No se pudo cargar el historial" con "Reintentar".
+  final bool cargando;
+  final String? error;
+  final VoidCallback onReintentar;
+
   final ValueChanged<String> onBuscar;
   final ValueChanged<String?> onTienda;
   final ValueChanged<int> onDia;
@@ -32,12 +39,14 @@ class HistorialVentasPage extends StatelessWidget {
     required this.cantidad,
     required this.total,
     required this.promedio,
-    required this.nombresCajero,
     required this.tiendas,
     required this.tiendaSeleccionada,
     required this.diasAtras,
     required this.opcionesDias,
     required this.etiquetaDia,
+    this.cargando = false,
+    this.error,
+    required this.onReintentar,
     required this.onBuscar,
     required this.onTienda,
     required this.onDia,
@@ -86,23 +95,27 @@ class HistorialVentasPage extends StatelessWidget {
               child: Column(
                 children: [
                   const EncabezadoVentas(),
-                  Expanded(
-                    child: ventas.isEmpty
-                        ? const EstadoVacio(mensaje: 'No hay ventas para este filtro', icono: Icons.receipt_long_outlined)
-                        : ListView.builder(
-                            itemCount: ventas.length,
-                            itemBuilder: (context, i) => FilaVenta(
-                              venta: ventas[i],
-                              cajero: nombresCajero[ventas[i].idUsuario] ?? '—',
-                              tienda: nombresTienda[ventas[i].idTienda] ?? '—',
-                            ),
-                          ),
-                  ),
+                  Expanded(child: _cuerpo(nombresTienda)),
                 ],
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _cuerpo(Map<String, String> nombresTienda) {
+    if (cargando) return const Center(child: CircularProgressIndicator());
+    if (error != null) return EstadoError(mensaje: error!, onReintentar: onReintentar);
+    if (ventas.isEmpty) {
+      return const EstadoVacio(mensaje: 'No hay ventas para este filtro', icono: Icons.receipt_long_outlined);
+    }
+    return ListView.builder(
+      itemCount: ventas.length,
+      itemBuilder: (context, i) => FilaVenta(
+        venta: ventas[i],
+        tienda: nombresTienda[ventas[i].idTienda] ?? '—',
       ),
     );
   }
