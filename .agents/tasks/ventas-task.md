@@ -19,7 +19,7 @@
 - [x] Tarea 2: Modelos de venta
 - [x] Tarea 3: VentaService con Supabase
 - [x] Tarea 4: Carga y errores en CajeroScreen
-- [ ] Tarea 5: Confirmar venta contra Supabase
+- [x] Tarea 5: Confirmar venta contra Supabase
 - [ ] Tarea 6: Historial y Mis ventas con el cajero real
 - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
 
@@ -67,13 +67,13 @@
   - [x] Con el wifi apagado se ve el error y "Reintentar" funciona.
 - Commit: `feat(screens): agrega estados de carga y error al panel del cajero`
 
-### - [ ] Tarea 5: Confirmar venta contra Supabase
+### - [x] Tarea 5: Confirmar venta contra Supabase
 - Archivos: `lib/screens/cajero_screen.dart`, `lib/pages/punto_venta_page.dart`
 - Acciones:
-  - [ ] 1. Confirmar llama a `registrar`, recarga inventario y "Mis ventas" y muestra el número devuelto.
-  - [ ] 2. Error: "No se pudo registrar la venta" y el carrito se conserva.
+  - [x] 1. Confirmar llama a `registrar`, recarga inventario y "Mis ventas" y muestra el número devuelto.
+  - [x] 2. Error: "No se pudo registrar la venta" y el carrito se conserva.
 - Verificación:
-  - [ ] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
+  - [x] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
 - Commit: `feat(screens): registra las ventas en Supabase`
 
 ### - [ ] Tarea 6: Historial y Mis ventas con el cajero real

@@ -144,17 +144,25 @@ class _CajeroScreenState extends State<CajeroScreen> {
     }
   }
 
-  /// Después de una venta: vuelve a pedir productos y existencias, y
-  /// "Mis ventas" aparte (si fallan las ventas, lo muestra su sección).
-  Future<void> _recargarDatos() async {
-    final productos = await CatalogoService.instancia.productos();
-    final inventario = await InventarioService.instancia.deTienda(_usuario!.idTienda!);
-    if (!mounted) return;
-    setState(() {
-      _productos = productos;
-      _inventario = inventario;
-    });
+  /// Después de intentar una venta: vuelve a pedir productos y existencias,
+  /// y "Mis ventas" aparte (si fallan las ventas, lo muestra su sección).
+  /// Devuelve false si no pudo; la pantalla se queda con lo que tenía.
+  Future<bool> _recargarDatos() async {
     _cargarMisVentas();
+    try {
+      final (productos, inventario) = await (
+        CatalogoService.instancia.productos(),
+        InventarioService.instancia.deTienda(_usuario!.idTienda!),
+      ).wait;
+      if (!mounted) return false;
+      setState(() {
+        _productos = productos;
+        _inventario = inventario;
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   Map<String, Inventario> get _inventarioPorProducto => {for (final i in _inventario) i.idProducto: i};
@@ -168,7 +176,10 @@ class _CajeroScreenState extends State<CajeroScreen> {
   }
 
   // ---- Acciones del carrito (las Pages solo avisan) ----
+  // Mientras se registra una venta el carrito no cambia: al terminar se vacía,
+  // y lo que se agregara en ese momento se perdería sin venderse.
   void _agregar(Producto p) {
+    if (_registrando) return;
     final existencias = _inventarioPorProducto[p.id]?.existencias ?? 0;
     final i = _carrito.indexWhere((item) => item.producto.id == p.id);
     setState(() {
@@ -181,11 +192,12 @@ class _CajeroScreenState extends State<CajeroScreen> {
   }
 
   void _sumar(int i) {
-    if (!_carrito[i].puedeSumar) return;
+    if (_registrando || !_carrito[i].puedeSumar) return;
     setState(() => _carrito[i] = _carrito[i].copyWith(cantidad: _carrito[i].cantidad + 1));
   }
 
   void _restar(int i) {
+    if (_registrando) return;
     setState(() {
       if (_carrito[i].cantidad <= 1) {
         _carrito.removeAt(i); // A3: en 0 sale de la venta
@@ -197,7 +209,9 @@ class _CajeroScreenState extends State<CajeroScreen> {
 
   void _cancelarVenta() => setState(_carrito.clear);
 
+  /// Registra la venta en Supabase (F-02, pasos 6 a 10).
   Future<void> _confirmarVenta() async {
+    if (_carrito.isEmpty || _registrando) return;
     final unidades = _carrito.fold(0, (s, i) => s + i.cantidad);
     final total = _carrito.fold(0, (s, i) => s + i.subtotal);
     final detalle = _carrito.map((i) => '${i.producto.nombre} −${i.cantidad}').join(', ');
@@ -220,33 +234,55 @@ class _CajeroScreenState extends State<CajeroScreen> {
 
     final antes = _inventarioPorProducto;
     setState(() => _registrando = true);
+
+    final Venta venta;
     try {
-      final venta = await VentaService.instancia.registrar(
+      venta = await VentaService.instancia.registrar(
         idTienda: _tienda!.id,
         items: List.of(_carrito),
       );
-      await _recargarDatos();
-      if (!mounted) return;
-      final despues = _inventarioPorProducto;
-      final cambios = venta.detalles
-          .map((d) =>
-              '${d.nombreProducto.split(' ').first} ${antes[d.idProducto]?.existencias} → ${despues[d.idProducto]?.existencias}')
-          .join(' · ');
-      setState(() {
-        _carrito.clear();
-        _registrando = false;
-      });
-      mostrarNotificacion(
-        context,
-        titulo: 'Venta #${venta.numero} registrada · ${formatearPesos(venta.total)}',
-        detalle: 'Stock actualizado: $cambios',
-      );
-    } on ServicioException {
+    } catch (e) {
       if (!mounted) return;
       // La venta en curso se conserva y ninguna existencia cambia (F-02 CA-9).
+      // El motivo ayuda al cajero, por ejemplo si otra caja vendió las
+      // últimas unidades; por eso también se recargan las existencias.
       setState(() => _registrando = false);
-      mostrarError(context, 'No se pudo registrar la venta');
+      final motivo = e is ServicioException ? '. ${e.mensaje}' : '';
+      mostrarError(context, 'No se pudo registrar la venta$motivo');
+      _recargarDatos();
+      return;
     }
+
+    // Desde aquí la venta ya está guardada: aunque falle la recarga, el
+    // carrito se vacía y se avisa que se registró, para no cobrarla dos veces.
+    final recargado = await _recargarDatos();
+    if (!mounted) return;
+    setState(() {
+      if (!recargado) {
+        // Sin datos nuevos, se descuenta aquí lo vendido para que el
+        // catálogo no ofrezca unidades que ya no hay.
+        final vendidas = {for (final d in venta.detalles) d.idProducto: d.cantidad};
+        _inventario = [
+          for (final i in _inventario)
+            vendidas.containsKey(i.idProducto)
+                ? i.copyWith(existencias: i.existencias - vendidas[i.idProducto]!)
+                : i,
+        ];
+      }
+      _carrito.clear();
+      _registrando = false;
+    });
+
+    final despues = _inventarioPorProducto;
+    final cambios = venta.detalles
+        .map((d) =>
+            '${d.nombreProducto.split(' ').first} ${antes[d.idProducto]?.existencias} → ${despues[d.idProducto]?.existencias}')
+        .join(' · ');
+    mostrarNotificacion(
+      context,
+      titulo: 'Venta #${venta.numero} registrada · ${formatearPesos(venta.total)}',
+      detalle: 'Stock actualizado: $cambios',
+    );
   }
 
   Future<void> _cerrarSesion() async {
