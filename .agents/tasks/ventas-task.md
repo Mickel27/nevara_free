@@ -7,7 +7,7 @@
 - Responsables: Santiago Sierra (tareas 1, 3 a 7) y Jeanfer Rivera (tarea 2)
 - Rama: `ventas` (desde `main` con base y auth mergeados)
 - Fecha: 2026-11-28
-- Estado general: NOT_STARTED
+- Estado general: IN_PROGRESS
 
 ## Cómo usar esta lista
 1. Hacer las tareas en orden.
@@ -15,7 +15,7 @@
 3. Un commit por tarea, con el mensaje sugerido.
 
 ## Resumen de Progreso
-- [ ] Tarea 1: Función registrar_venta
+- [x] Tarea 1: Función registrar_venta
 - [x] Tarea 2: Modelos de venta
 - [ ] Tarea 3: VentaService con Supabase
 - [ ] Tarea 4: Carga y errores en CajeroScreen
@@ -27,14 +27,14 @@
 
 ## Desglose Detallado
 
-### - [ ] Tarea 1: Función registrar_venta
+### - [x] Tarea 1: Función registrar_venta
 - Archivos: `supabase/07_ventas.sql` (crear)
 - Acciones:
-  - [ ] 1. Secuencia `venta_numero_seq` que empieza en 1043.
-  - [ ] 2. `registrar_venta(p_id_tienda bigint, p_items jsonb) returns venta`: bloquea cada fila de inventario (`for update`), valida stock y lanza error si no alcanza.
-  - [ ] 3. Inserta la venta (`'V-' || nextval`, `id_usuario = auth.uid()`), los detalles con el precio actual y descuenta el stock.
+  - [x] 1. Secuencia `venta_numero_seq` que empieza en 1043.
+  - [x] 2. `registrar_venta(p_id_tienda bigint, p_items jsonb) returns venta`: bloquea cada fila de inventario (`for update`), valida stock y lanza error si no alcanza.
+  - [x] 3. Inserta la venta (`'V-' || nextval`, `id_usuario = auth.uid()`), los detalles con el precio actual y descuenta el stock.
 - Verificación:
-  - [ ] En el SQL Editor una venta válida descuenta el stock y una sin stock no guarda nada.
+  - [x] En el SQL Editor una venta válida descuenta el stock y una sin stock no guarda nada.
 - Commit: `feat(sql): crea la funcion registrar_venta`
 
 ### - [x] Tarea 2: Modelos de venta
