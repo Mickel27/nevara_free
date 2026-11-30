@@ -64,7 +64,7 @@ class _AdminScreenState extends State<AdminScreen> {
   String? _errorResumen;
 
   String? _tiendaDashboard; // null = todas
-  String _tiendaInventario = 't1';
+  String _tiendaInventario = '';
   String _busquedaInventario = '';
   String? _categoriaInventario;
   int _pagina = 1;
@@ -105,7 +105,7 @@ class _AdminScreenState extends State<AdminScreen> {
     } on ServicioException {
       if (!mounted) return;
       setState(() {
-        _error = 'No se pudo cargar el resumen';
+        _error = 'No se pudo cargar el inventario';
         _cargando = false;
       });
     }
@@ -158,13 +158,15 @@ class _AdminScreenState extends State<AdminScreen> {
   // ---- Acciones (las Pages solo avisan) ----
 
   Future<void> _reponer(Inventario inv) async {
-    final producto = _productosMap[inv.idProducto]!;
+    final producto = _productosMap[inv.idProducto];
+    final tienda = _tiendasMap[inv.idTienda];
+    if (producto == null || tienda == null) return;
     final unidades = await showDialog<int>(
       context: context,
       builder: (_) => ReponerForm(
         producto: producto,
         inventario: inv,
-        nombreTienda: _tiendasMap[inv.idTienda]!.nombre,
+        nombreTienda: tienda.nombre,
       ),
     );
     if (unidades == null || !mounted) return;
@@ -172,7 +174,6 @@ class _AdminScreenState extends State<AdminScreen> {
       final r = await InventarioService.instancia.reponer(
         idTienda: inv.idTienda,
         idProducto: inv.idProducto,
-        idUsuario: _usuario!.id,
         unidades: unidades,
       );
       await _recargar();
