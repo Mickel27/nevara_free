@@ -6,6 +6,7 @@ import '../models/tienda.dart';
 import '../theme/app_colors.dart';
 import '../widgets/boton_nf.dart';
 import '../widgets/buscador.dart';
+import '../widgets/estado_error.dart';
 import '../widgets/estado_vacio.dart';
 import '../widgets/fila_inventario.dart';
 import '../widgets/paginador.dart';
@@ -26,6 +27,9 @@ class InventarioPage extends StatelessWidget {
   final int pagina;
   final int totalPaginas;
   final bool tiendaSinProductos;
+  final bool cargando;
+  final String? error;
+  final VoidCallback? onReintentar;
   final ValueChanged<String> onBuscar;
   final ValueChanged<String?> onCategoria;
   final ValueChanged<String> onTienda;
@@ -48,6 +52,9 @@ class InventarioPage extends StatelessWidget {
     required this.pagina,
     required this.totalPaginas,
     required this.tiendaSinProductos,
+    this.cargando = false,
+    this.error,
+    this.onReintentar,
     required this.onBuscar,
     required this.onCategoria,
     required this.onTienda,
@@ -60,7 +67,8 @@ class InventarioPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nombreTienda = tiendas.firstWhere((t) => t.id == tiendaSeleccionada).nombre;
+    final nombreTienda =
+        tiendas.where((t) => t.id == tiendaSeleccionada).firstOrNull?.nombre ?? '';
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -75,13 +83,15 @@ class InventarioPage extends StatelessWidget {
                 etiqueta: (id) => id == null ? 'Todas las categorías' : nombresCategoria[id] ?? '',
                 onChanged: onCategoria,
               ),
-              const SizedBox(width: 12),
-              Selector<String>(
-                valor: tiendaSeleccionada,
-                opciones: [for (final t in tiendas) t.id],
-                etiqueta: (id) => tiendas.firstWhere((t) => t.id == id).nombre,
-                onChanged: onTienda,
-              ),
+              if (tiendas.isNotEmpty) ...[
+                const SizedBox(width: 12),
+                Selector<String>(
+                  valor: tiendaSeleccionada,
+                  opciones: [for (final t in tiendas) t.id],
+                  etiqueta: (id) => tiendas.firstWhere((t) => t.id == id).nombre,
+                  onChanged: onTienda,
+                ),
+              ],
               const SizedBox(width: 12),
               BotonNF(texto: '+ Agregar producto', onPressed: onAgregar),
             ],
@@ -98,29 +108,7 @@ class InventarioPage extends StatelessWidget {
               child: Column(
                 children: [
                   const EncabezadoInventario(),
-                  Expanded(
-                    child: filas.isEmpty
-                        ? EstadoVacio(
-                            mensaje: tiendaSinProductos
-                                ? 'Esta tienda no tiene productos registrados'
-                                : 'No hay productos que coincidan',
-                          )
-                        : ListView.builder(
-                            itemCount: filas.length,
-                            itemBuilder: (context, i) {
-                              final inv = filas[i];
-                              final p = productos[inv.idProducto]!;
-                              return FilaInventario(
-                                producto: p,
-                                categoria: nombresCategoria[p.idCategoria] ?? '',
-                                inventario: inv,
-                                onEditar: () => onEditar(inv),
-                                onReponer: () => onReponer(inv),
-                                onEliminar: () => onEliminar(inv),
-                              );
-                            },
-                          ),
-                  ),
+                  Expanded(child: _cuerpo()),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
@@ -142,6 +130,35 @@ class InventarioPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _cuerpo() {
+    if (cargando) return const Center(child: CircularProgressIndicator());
+    if (error != null) {
+      return EstadoError(mensaje: error!, onReintentar: onReintentar ?? () {});
+    }
+    if (filas.isEmpty) {
+      return EstadoVacio(
+        mensaje: tiendaSinProductos
+            ? 'Esta tienda no tiene productos registrados'
+            : 'No hay productos que coincidan',
+      );
+    }
+    return ListView.builder(
+      itemCount: filas.length,
+      itemBuilder: (context, i) {
+        final inv = filas[i];
+        final p = productos[inv.idProducto]!;
+        return FilaInventario(
+          producto: p,
+          categoria: nombresCategoria[p.idCategoria] ?? '',
+          inventario: inv,
+          onEditar: () => onEditar(inv),
+          onReponer: () => onReponer(inv),
+          onEliminar: () => onEliminar(inv),
+        );
+      },
     );
   }
 }

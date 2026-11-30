@@ -4,6 +4,7 @@ import '../models/inventario.dart';
 import '../models/producto.dart';
 import '../theme/app_colors.dart';
 import '../widgets/buscador.dart';
+import '../widgets/estado_error.dart';
 import '../widgets/estado_vacio.dart';
 import '../widgets/fila_inventario.dart';
 import '../widgets/selector.dart';
@@ -16,6 +17,9 @@ class StockTiendaPage extends StatelessWidget {
   final List<Categoria> categorias;
   final String? categoriaSeleccionada;
   final bool tiendaSinProductos;
+  final bool cargando;
+  final String? error;
+  final VoidCallback? onReintentar;
   final ValueChanged<String> onBuscar;
   final ValueChanged<String?> onCategoria;
 
@@ -27,6 +31,9 @@ class StockTiendaPage extends StatelessWidget {
     required this.categorias,
     required this.categoriaSeleccionada,
     required this.tiendaSinProductos,
+    this.cargando = false,
+    this.error,
+    this.onReintentar,
     required this.onBuscar,
     required this.onCategoria,
   });
@@ -61,32 +68,39 @@ class StockTiendaPage extends StatelessWidget {
               child: Column(
                 children: [
                   const EncabezadoInventario(conAcciones: false),
-                  Expanded(
-                    child: filas.isEmpty
-                        ? EstadoVacio(
-                            mensaje: tiendaSinProductos
-                                ? 'Tu tienda no tiene productos registrados'
-                                : 'No hay productos que coincidan',
-                          )
-                        : ListView.builder(
-                            itemCount: filas.length,
-                            itemBuilder: (context, i) {
-                              final inv = filas[i];
-                              final p = productos[inv.idProducto]!;
-                              return FilaInventario(
-                                producto: p,
-                                categoria: nombresCategoria[p.idCategoria] ?? '',
-                                inventario: inv,
-                              );
-                            },
-                          ),
-                  ),
+                  Expanded(child: _cuerpo()),
                 ],
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _cuerpo() {
+    if (cargando) return const Center(child: CircularProgressIndicator());
+    if (error != null) {
+      return EstadoError(mensaje: error!, onReintentar: onReintentar ?? () {});
+    }
+    if (filas.isEmpty) {
+      return EstadoVacio(
+        mensaje: tiendaSinProductos
+            ? 'Tu tienda no tiene productos registrados'
+            : 'No hay productos que coincidan',
+      );
+    }
+    return ListView.builder(
+      itemCount: filas.length,
+      itemBuilder: (context, i) {
+        final inv = filas[i];
+        final p = productos[inv.idProducto]!;
+        return FilaInventario(
+          producto: p,
+          categoria: nombresCategoria[p.idCategoria] ?? '',
+          inventario: inv,
+        );
+      },
     );
   }
 }
