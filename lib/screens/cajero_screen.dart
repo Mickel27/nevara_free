@@ -177,7 +177,6 @@ class _CajeroScreenState extends State<CajeroScreen> {
     try {
       final venta = await VentaService.instancia.registrar(
         idTienda: _tienda!.id,
-        idUsuario: _usuario!.id,
         items: List.of(_carrito),
       );
       await _recargarDatos();
@@ -288,7 +287,6 @@ class _CajeroScreenState extends State<CajeroScreen> {
           categorias: _categorias,
           categoriaSeleccionada: _categoriaVenta,
           carrito: List.unmodifiable(_carrito),
-          numeroVenta: VentaService.instancia.siguienteNumero,
           nombreCajero: usuario.nombre,
           registrando: _registrando,
           onBuscar: (t) => setState(() => _busquedaVenta = t),

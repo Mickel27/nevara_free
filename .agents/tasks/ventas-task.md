@@ -17,7 +17,7 @@
 ## Resumen de Progreso
 - [x] Tarea 1: Función registrar_venta
 - [x] Tarea 2: Modelos de venta
-- [ ] Tarea 3: VentaService con Supabase
+- [x] Tarea 3: VentaService con Supabase
 - [ ] Tarea 4: Carga y errores en CajeroScreen
 - [ ] Tarea 5: Confirmar venta contra Supabase
 - [ ] Tarea 6: Historial y Mis ventas con el cajero real
@@ -48,15 +48,15 @@
   - [x] `flutter test test/models` en verde.
 - Commit: `feat(models): agrega fromMap a Venta y DetalleVenta`
 
-### - [ ] Tarea 3: VentaService con Supabase
+### - [x] Tarea 3: VentaService con Supabase
 - Archivos: `lib/services/venta_service.dart`, `lib/models/item_carrito.dart`, `test/models/item_carrito_test.dart`, `test/services/venta_service_test.dart` (borrar)
 - Acciones:
-  - [ ] 0. `ItemCarrito.toMap()` → `{id_producto, cantidad}` y su prueba.
-  - [ ] 1. `registrar` con `rpc('registrar_venta')`; sin stock → "No hay existencias suficientes para completar la venta".
-  - [ ] 2. `listar` y `deUsuario` con detalles, producto y cajero.
-  - [ ] 3. Quitar `siguienteNumero`.
+  - [x] 0. `ItemCarrito.toMap()` → `{id_producto, cantidad}` y su prueba.
+  - [x] 1. `registrar` con `rpc('registrar_venta')`; sin stock → "No hay existencias suficientes para completar la venta".
+  - [x] 2. `listar` y `deUsuario` con detalles, producto y cajero.
+  - [x] 3. Quitar `siguienteNumero`.
 - Verificación:
-  - [ ] `flutter analyze` sin problemas.
+  - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): conecta VentaService con Supabase`
 
 ### - [ ] Tarea 4: Carga y errores en CajeroScreen

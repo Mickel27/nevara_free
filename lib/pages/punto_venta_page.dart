@@ -21,7 +21,6 @@ class PuntoVentaPage extends StatelessWidget {
   final List<Categoria> categorias;
   final String? categoriaSeleccionada;
   final List<ItemCarrito> carrito;
-  final String numeroVenta;
   final String nombreCajero;
   final bool registrando;
   final ValueChanged<String> onBuscar;
@@ -41,7 +40,6 @@ class PuntoVentaPage extends StatelessWidget {
     required this.categorias,
     required this.categoriaSeleccionada,
     required this.carrito,
-    required this.numeroVenta,
     required this.nombreCajero,
     required this.registrando,
     required this.onBuscar,
@@ -170,8 +168,10 @@ class PuntoVentaPage extends StatelessWidget {
               ),
             ],
           ),
+          // El número de la venta lo asigna la base al confirmar (07_ventas.sql),
+          // así que aquí todavía no se conoce.
           Text(
-            'Venta #$numeroVenta · $nombreCajero',
+            'Venta nueva · $nombreCajero',
             style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
           ),
           const SizedBox(height: 8),
