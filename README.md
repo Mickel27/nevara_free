@@ -91,10 +91,12 @@ lib/
 ├── auth_gate.dart   Decide la pantalla según la sesión y el rol
 ├── routes/          Rutas con nombre
 ├── models/          Clases de datos con fromMap/toMap
-├── services/        Única capa que habla con Supabase
+├── services/        Única capa que habla con Supabase (Auth, Postgres y Storage)
 ├── screens/         Pantallas completas: Scaffold y estado
 ├── pages/           Contenido de cada pantalla, sin Scaffold
-└── widgets/         Componentes reutilizables de la galería del Figma
+├── widgets/         Componentes reutilizables de la galería del Figma
+├── theme/           Colores, tipografía y tema de la app
+└── utils/           Utilidades de formato
 supabase/            Scripts SQL, en orden de ejecución
 docs/                Especificación del proyecto (SDD)
 .agents/             Planes, tareas y skills para el desarrollo con IA
@@ -106,7 +108,7 @@ El desarrollo sigue Spec-Driven Development: cada funcionalidad pasa de una spec
 
 - `docs/prd.md`: problema, usuarios, objetivos y alcance.
 - `docs/requisitos.md`: requisitos funcionales y no funcionales.
-- `docs/modelo.md` y `docs/MR_Seminario.pdf`: modelo de datos y su traducción a PostgreSQL.
+- `docs/modelo.md`, `docs/MER_V2.pdf` y `docs/MR_V2.pdf`: modelo de datos y su traducción a PostgreSQL.
 - `docs/architectural_spine.md`: arquitectura e invariantes.
 - `docs/specs/`: specs funcionales F-01 a F-13 y su índice.
 - `.agents/plans/`: planes técnicos de cada parte de la entrega.

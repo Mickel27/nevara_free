@@ -9,20 +9,23 @@ App de inventario y punto de venta para las tiendas de la cadena de supermercado
 - **Cajero**: registra las ventas de su tienda y consulta las existencias y sus ventas.
 - **Administrador**: ve el resumen de la cadena, gestiona el inventario por tienda, repone existencias, mantiene el catálogo de productos y revisa el historial de ventas.
 
-Corre en el navegador de un computador. Frontend en Flutter y backend en Supabase (Auth y base de datos).
+Corre en el navegador de un computador. Frontend en Flutter web y backend en Supabase (Auth, base de datos PostgreSQL y Storage).
 
-## Estructura de `lib/`
+## Estructura del proyecto
 
 ```
 lib/
-├── main.dart        Punto de entrada y MaterialApp
+├── main.dart        Punto de entrada, inicializa Supabase y MaterialApp
+├── auth_gate.dart   Decide la pantalla según la sesión y el rol
 ├── routes/          Nombres de ruta y mapa de rutas
-├── models/          Clases de datos (Producto, Inventario, Venta...)
-├── data/            Datos simulados, coherentes con docs/modelo.md
-├── services/        Única capa que habla con Supabase
+├── models/          Clases de datos con fromMap/toMap (Producto, Inventario, Venta...)
+├── services/        Única capa que habla con Supabase (Auth, Postgres y Storage)
 ├── screens/         Pantallas completas: Scaffold, menú lateral y estado
 ├── pages/           Contenido de cada pantalla, sin Scaffold
-└── widgets/         Componentes reutilizables de la galería del Figma
+├── widgets/         Componentes reutilizables de la galería del Figma
+├── theme/           Colores, tipografía y tema de la app
+└── utils/           Utilidades de formato
+supabase/            Scripts SQL (01_schema.sql a 08_resumen.sql): esquema, RLS, seed, Auth, Storage (bucket `productos`), RPCs y vistas
 ```
 
 ## Reglas de código

@@ -21,7 +21,7 @@
 - [x] Tarea 4: AuthGate
 - [x] Tarea 5: Inicio de sesión real
 - [x] Tarea 6: Registro de cajero
-- [ ] Tarea 7: Cerrar sesión y limpieza
+- [x] Tarea 7: Cerrar sesión y limpieza
 
 ---
 

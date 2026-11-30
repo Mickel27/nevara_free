@@ -1,11 +1,11 @@
 ---
 id: F-01
 titulo: Inicio de sesión
-version: 0.3.0
-fecha: 2026-11-28
+version: 0.3.1
+fecha: 2026-11-30
 estado: borrador
 autores: [Jeanfer Rivera, Santiago Samboni, Miguel Ángel Blanco, Luis Miguel Delgado, Santiago Sierra]
-requisitos: [RF-25, RF-26, RF-27, RF-28]
+requisitos: [RF-25, RF-26, RF-27, RF-28, RF-33]
 depende_de: []
 ---
 
@@ -99,3 +99,4 @@ Escenario: CA-6
 - 0.1.0 · 2026-11-07 · Primera versión.
 - 0.2.0 · 2026-11-07 · Se agrega la historia de usuario y los criterios de aceptación pasan a Gherkin.
 - 0.3.0 · 2026-11-28 · Los datos se leen y se guardan en Supabase.
+- 0.3.1 · 2026-11-30 · Se agrega RF-33 al encabezado de requisitos.
