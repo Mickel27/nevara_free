@@ -19,6 +19,15 @@ class ItemCarrito {
 
   bool get puedeSumar => cantidad < existenciasDisponibles;
 
+  /// Item de la venta como lo recibe la función `registrar_venta`
+  /// de 07_ventas.sql: `{"id_producto": 1, "cantidad": 3}`.
+  Map<String, dynamic> toMap() {
+    return {
+      'id_producto': int.tryParse(producto.id) ?? producto.id,
+      'cantidad': cantidad,
+    };
+  }
+
   ItemCarrito copyWith({int? cantidad}) {
     return ItemCarrito(
       producto: producto,
