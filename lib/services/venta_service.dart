@@ -102,7 +102,9 @@ class VentaService {
       }
       final filas = await consulta
           .order('fecha_hora', ascending: false)
-          .order('id_detalle_venta', referencedTable: 'detalle_venta');
+          // Los detalles en el orden en que se agregaron (en supabase-dart
+          // order() es descendente si no se dice lo contrario).
+          .order('id_detalle_venta', referencedTable: 'detalle_venta', ascending: true);
       return List.unmodifiable(filas.map(Venta.fromMap));
     } catch (e) {
       throw errorDeServicio(e);
