@@ -20,7 +20,7 @@
 - [x] Tarea 3: VentaService con Supabase
 - [x] Tarea 4: Carga y errores en CajeroScreen
 - [x] Tarea 5: Confirmar venta contra Supabase
-- [ ] Tarea 6: Historial y Mis ventas con el cajero real
+- [x] Tarea 6: Historial y Mis ventas con el cajero real
 - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
 
 ---
@@ -76,12 +76,12 @@
   - [x] F-02 CA-1 a CA-10 (Leche 30 → 27; sigue así al cerrar y abrir).
 - Commit: `feat(screens): registra las ventas en Supabase`
 
-### - [ ] Tarea 6: Historial y Mis ventas con el cajero real
+### - [x] Tarea 6: Historial y Mis ventas con el cajero real
 - Archivos: `lib/pages/historial_ventas_page.dart`, `lib/pages/mis_ventas_page.dart`, `lib/widgets/fila_venta.dart`, `lib/screens/admin_screen.dart`
 - Acciones:
-  - [ ] 1. Usar `venta.nombreCajero` en vez de `AuthService.nombreDe`.
+  - [x] 1. Usar `venta.nombreCajero` en vez de `AuthService.nombreDe`.
 - Verificación:
-  - [ ] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
+  - [x] F-10 CA-1 a CA-5 y F-11 CA-1 a CA-4 contra Supabase.
 - Commit: `feat(pages): muestra el historial y mis ventas desde Supabase`
 
 ### - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria

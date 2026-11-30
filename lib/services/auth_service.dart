@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/tienda.dart';
 import '../models/usuario.dart';
 import 'manejo_errores.dart';
-import 'memoria_datos.dart';
 import 'servicio_exception.dart';
 
 /// Registro, inicio y cierre de sesión con Supabase Auth (F-01, F-12).
@@ -123,13 +122,6 @@ class AuthService {
     } catch (e) {
       throw errorDeServicio(e);
     }
-  }
-
-  /// Nombre de un usuario por su id, para el historial de ventas.
-  /// TEMPORAL: mientras las ventas sigan en memoria (las cambia ventas, PLAN-006).
-  String nombreDe(String idUsuario) {
-    final u = MemoriaDatos.instancia.usuarios.where((u) => u.id == idUsuario);
-    return u.isEmpty ? '—' : u.first.nombre;
   }
 
   /// Después de iniciar sesión o registrarse: carga el usuario y revisa

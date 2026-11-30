@@ -38,9 +38,9 @@ class EncabezadoVentas extends StatelessWidget {
 }
 
 /// Fila del historial de ventas (F-10) y de "Mis ventas" (F-11).
+/// El cajero sale de la venta (`venta.nombreCajero`, del join con `usuario`).
 class FilaVenta extends StatelessWidget {
   final Venta venta;
-  final String cajero;
   final String tienda;
   final bool mostrarCajeroYTienda;
   final bool soloHora;
@@ -49,8 +49,7 @@ class FilaVenta extends StatelessWidget {
   const FilaVenta({
     super.key,
     required this.venta,
-    required this.cajero,
-    required this.tienda,
+    this.tienda = '',
     this.mostrarCajeroYTienda = true,
     this.soloHora = false,
     this.resaltada = false,
@@ -80,7 +79,10 @@ class FilaVenta extends StatelessWidget {
             ),
           ),
           if (mostrarCajeroYTienda) ...[
-            Expanded(flex: 3, child: Text(cajero, style: normal)),
+            Expanded(
+              flex: 3,
+              child: Text(venta.nombreCajero.isEmpty ? '—' : venta.nombreCajero, style: normal),
+            ),
             Expanded(flex: 3, child: Text(tienda, style: normal)),
           ],
           Expanded(

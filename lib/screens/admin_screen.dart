@@ -18,7 +18,6 @@ import '../services/manejo_errores.dart';
 import '../services/resumen_service.dart';
 import '../services/servicio_exception.dart';
 import '../services/venta_service.dart';
-import '../utils/formato.dart';
 import '../widgets/barra_superior.dart';
 import '../widgets/estado_error.dart';
 import '../widgets/item_menu.dart';
@@ -63,6 +62,11 @@ class _AdminScreenState extends State<AdminScreen> {
   bool _cargandoResumen = true;
   String? _errorResumen;
 
+  // Historial (F-10): ventas del día elegido, con su propia carga y su
+  // propio error, para que un fallo aquí no tape el inventario.
+  bool _cargandoHistorial = true;
+  String? _errorHistorial;
+
   String? _tiendaDashboard; // null = todas
   String _tiendaInventario = '';
   String _busquedaInventario = '';
@@ -91,6 +95,7 @@ class _AdminScreenState extends State<AdminScreen> {
       _cargando = true;
       _error = null;
     });
+    _cargarHistorial();
     try {
       final tiendas = await CatalogoService.instancia.tiendas();
       final categorias = await CatalogoService.instancia.categorias();
@@ -111,16 +116,15 @@ class _AdminScreenState extends State<AdminScreen> {
     }
   }
 
-  /// Vuelve a pedir productos, inventario y ventas (después de cada acción).
+  /// Vuelve a pedir productos e inventario (después de cada acción).
+  /// Las ventas no cambian con estas acciones: las pide [_cargarHistorial].
   Future<void> _recargar() async {
     final productos = await CatalogoService.instancia.productos();
     final inventario = await InventarioService.instancia.todos();
-    final ventas = await VentaService.instancia.listar();
     if (!mounted) return;
     setState(() {
       _productos = productos;
       _inventario = inventario;
-      _ventas = ventas;
     });
     // Después de cada acción (reponer, agregar, editar, eliminar) el
     // resumen también cambia: se vuelve a pedir a Supabase.
@@ -147,6 +151,36 @@ class _AdminScreenState extends State<AdminScreen> {
       setState(() {
         _errorResumen = 'No se pudo cargar el resumen';
         _cargandoResumen = false;
+      });
+    }
+  }
+
+  /// Pide a Supabase las ventas del día elegido, de todas las tiendas (F-10).
+  /// Se llama al abrir el panel, al cambiar el día y al volver a entrar al
+  /// historial, así una venta recién registrada aparece (F-10, reglas).
+  Future<void> _cargarHistorial() async {
+    final dias = _diasAtrasHistorial;
+    setState(() {
+      _ventas = [];
+      _cargandoHistorial = true;
+      _errorHistorial = null;
+    });
+    try {
+      final hoy = DateTime.now();
+      final ventas = await VentaService.instancia.listar(
+        dia: DateTime(hoy.year, hoy.month, hoy.day - dias),
+      );
+      // Si mientras tanto se eligió otro día, esta respuesta ya no sirve.
+      if (!mounted || dias != _diasAtrasHistorial) return;
+      setState(() {
+        _ventas = ventas;
+        _cargandoHistorial = false;
+      });
+    } catch (_) {
+      if (!mounted || dias != _diasAtrasHistorial) return;
+      setState(() {
+        _errorHistorial = 'No se pudo cargar el historial';
+        _cargandoHistorial = false;
       });
     }
   }
@@ -321,7 +355,10 @@ class _AdminScreenState extends State<AdminScreen> {
           MenuLateral(
             items: _menu,
             seleccionado: _indice,
-            onSeleccionar: (i) => setState(() => _indice = i),
+            onSeleccionar: (i) {
+              setState(() => _indice = i);
+              if (i == 2) _cargarHistorial();
+            },
             usuario: usuario,
             descripcionUsuario: usuario.rolTexto,
             onCerrarSesion: _cerrarSesion,
@@ -433,17 +470,15 @@ class _AdminScreenState extends State<AdminScreen> {
 
   Widget _historial() {
     final hoy = DateTime.now();
-    final dia = DateTime(hoy.year, hoy.month, hoy.day - _diasAtrasHistorial);
-    final nombresCajero = {for (final v in _ventas) v.idUsuario: AuthService.instancia.nombreDe(v.idUsuario)};
     final texto = _busquedaHistorial.trim().toLowerCase().replaceAll('#', '');
 
+    // _ventas ya trae solo el día elegido; la tienda y la búsqueda se filtran aquí.
     final ventas = _ventas
-        .where((v) => mismoDia(v.fechaHora, dia))
         .where((v) => _tiendaHistorial == null || v.idTienda == _tiendaHistorial)
         .where((v) =>
             texto.isEmpty ||
             v.numero.toLowerCase().contains(texto) ||
-            (nombresCajero[v.idUsuario] ?? '').toLowerCase().contains(texto))
+            v.nombreCajero.toLowerCase().contains(texto))
         .toList();
     final total = ventas.fold(0, (s, v) => s + v.total);
 
@@ -451,8 +486,11 @@ class _AdminScreenState extends State<AdminScreen> {
       ventas: ventas,
       cantidad: ventas.length,
       total: total,
-      promedio: ventas.isEmpty ? 0 : total ~/ ventas.length,
-      nombresCajero: nombresCajero,
+      // Redondeado, no truncado: $4.860.200 / 138 = $35.219 (F-10 CA-1).
+      promedio: ventas.isEmpty ? 0 : (total / ventas.length).round(),
+      cargando: _cargandoHistorial,
+      error: _errorHistorial,
+      onReintentar: _cargarHistorial,
       tiendas: _tiendas,
       tiendaSeleccionada: _tiendaHistorial,
       diasAtras: _diasAtrasHistorial,
@@ -466,7 +504,10 @@ class _AdminScreenState extends State<AdminScreen> {
       },
       onBuscar: (t) => setState(() => _busquedaHistorial = t),
       onTienda: (t) => setState(() => _tiendaHistorial = t),
-      onDia: (d) => setState(() => _diasAtrasHistorial = d),
+      onDia: (d) {
+        setState(() => _diasAtrasHistorial = d);
+        _cargarHistorial();
+      },
     );
   }
 }
