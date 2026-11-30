@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../models/inventario.dart';
 import '../models/producto.dart';
 import '../theme/app_colors.dart';
@@ -88,6 +89,7 @@ class _ReponerFormState extends State<ReponerForm> {
                           child: TextField(
                             controller: _unidadesCtrl,
                             keyboardType: TextInputType.number,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                             textAlign: TextAlign.center,
                             decoration: const InputDecoration(
                               hintText: '0',
