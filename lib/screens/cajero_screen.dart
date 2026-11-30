@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../models/categoria.dart';
 import '../models/inventario.dart';
@@ -48,6 +50,12 @@ class _CajeroScreenState extends State<CajeroScreen> {
   bool _cargando = true;
   bool _registrando = false;
   String? _error;
+
+  // "Mis ventas" tiene su propia carga y su propio error (F-11): si fallan
+  // las ventas, el cajero puede seguir vendiendo.
+  bool _cargandoVentas = true;
+  String? _errorVentas;
+
   List<Categoria> _categorias = [];
   List<Producto> _productos = [];
   List<Inventario> _inventario = [];
@@ -74,22 +82,38 @@ class _CajeroScreenState extends State<CajeroScreen> {
     _cargar();
   }
 
+  /// Carga el panel: la tienda, el catálogo y las existencias, y aparte
+  /// "Mis ventas". Mientras espera muestra un indicador; si algo falla,
+  /// "No se pudo cargar el inventario" con "Reintentar" (RNF-06, F-03 CA-5).
   Future<void> _cargar() async {
     setState(() {
       _cargando = true;
       _error = null;
     });
+    _cargarMisVentas();
     try {
-      final tiendas = await CatalogoService.instancia.tiendas();
-      final categorias = await CatalogoService.instancia.categorias();
-      await _recargarDatos();
+      // Las cuatro consultas se lanzan al mismo tiempo.
+      final (tiendas, categorias, productos, inventario) = await (
+        CatalogoService.instancia.tiendas(),
+        CatalogoService.instancia.categorias(),
+        CatalogoService.instancia.productos(),
+        InventarioService.instancia.deTienda(_usuario!.idTienda!),
+      ).wait;
+      final tienda = tiendas.where((t) => t.id == _usuario!.idTienda).firstOrNull;
+      if (tienda == null) {
+        throw const ServicioException('La tienda del cajero no existe');
+      }
       if (!mounted) return;
       setState(() {
-        _tienda = tiendas.firstWhere((t) => t.id == _usuario!.idTienda);
+        _tienda = tienda;
         _categorias = categorias;
+        _productos = productos;
+        _inventario = inventario;
         _cargando = false;
       });
-    } on ServicioException {
+    } catch (_) {
+      // Cualquier falla (sin conexión, sesión vencida, datos incompletos)
+      // termina en el mensaje con "Reintentar", nunca en una carga infinita.
       if (!mounted) return;
       setState(() {
         _error = 'No se pudo cargar el inventario';
@@ -98,17 +122,39 @@ class _CajeroScreenState extends State<CajeroScreen> {
     }
   }
 
-  /// Vuelve a pedir productos, existencias y ventas a los servicios.
+  /// Ventas que el cajero registró hoy (F-11), con su propio estado.
+  Future<void> _cargarMisVentas() async {
+    setState(() {
+      _cargandoVentas = true;
+      _errorVentas = null;
+    });
+    try {
+      final ventas = await VentaService.instancia.deUsuario(_usuario!.id, DateTime.now());
+      if (!mounted) return;
+      setState(() {
+        _misVentas = ventas;
+        _cargandoVentas = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _errorVentas = 'No se pudieron cargar tus ventas';
+        _cargandoVentas = false;
+      });
+    }
+  }
+
+  /// Después de una venta: vuelve a pedir productos y existencias, y
+  /// "Mis ventas" aparte (si fallan las ventas, lo muestra su sección).
   Future<void> _recargarDatos() async {
     final productos = await CatalogoService.instancia.productos();
     final inventario = await InventarioService.instancia.deTienda(_usuario!.idTienda!);
-    final ventas = await VentaService.instancia.deUsuario(_usuario!.id, DateTime.now());
     if (!mounted) return;
     setState(() {
       _productos = productos;
       _inventario = inventario;
-      _misVentas = ventas;
     });
+    _cargarMisVentas();
   }
 
   Map<String, Inventario> get _inventarioPorProducto => {for (final i in _inventario) i.idProducto: i};
@@ -307,14 +353,23 @@ class _CajeroScreenState extends State<CajeroScreen> {
           onBuscar: (t) => setState(() => _busquedaStock = t),
           onCategoria: (c) => setState(() => _categoriaStock = c),
         ),
-        MisVentasPage(
-          ventas: ventasFiltradas,
-          cantidadHoy: _misVentas.length,
-          totalHoy: _misVentas.fold(0, (s, v) => s + v.total),
-          sinVentasHoy: _misVentas.isEmpty,
-          onBuscar: (t) => setState(() => _busquedaMisVentas = t),
-        ),
+        _misVentasPage(ventasFiltradas),
       ],
+    );
+  }
+
+  /// "Mis ventas" con su propia carga y su propio error (F-11 CA-4).
+  Widget _misVentasPage(List<Venta> ventasFiltradas) {
+    if (_cargandoVentas) return const Center(child: CircularProgressIndicator());
+    if (_errorVentas != null) {
+      return EstadoError(mensaje: _errorVentas!, onReintentar: _cargarMisVentas);
+    }
+    return MisVentasPage(
+      ventas: ventasFiltradas,
+      cantidadHoy: _misVentas.length,
+      totalHoy: _misVentas.fold(0, (s, v) => s + v.total),
+      sinVentasHoy: _misVentas.isEmpty,
+      onBuscar: (t) => setState(() => _busquedaMisVentas = t),
     );
   }
 }

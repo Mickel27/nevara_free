@@ -18,7 +18,7 @@
 - [x] Tarea 1: Función registrar_venta
 - [x] Tarea 2: Modelos de venta
 - [x] Tarea 3: VentaService con Supabase
-- [ ] Tarea 4: Carga y errores en CajeroScreen
+- [x] Tarea 4: Carga y errores en CajeroScreen
 - [ ] Tarea 5: Confirmar venta contra Supabase
 - [ ] Tarea 6: Historial y Mis ventas con el cajero real
 - [ ] Tarea 7: Prueba de TarjetaProducto sin datos en memoria
@@ -59,12 +59,12 @@
   - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): conecta VentaService con Supabase`
 
-### - [ ] Tarea 4: Carga y errores en CajeroScreen
+### - [x] Tarea 4: Carga y errores en CajeroScreen
 - Archivos: `lib/screens/cajero_screen.dart`
 - Acciones:
-  - [ ] 1. `_cargar()` con `_cargando` y `_error`; `EstadoError` con "Reintentar".
+  - [x] 1. `_cargar()` con `_cargando` y `_error`; `EstadoError` con "Reintentar".
 - Verificación:
-  - [ ] Con el wifi apagado se ve el error y "Reintentar" funciona.
+  - [x] Con el wifi apagado se ve el error y "Reintentar" funciona.
 - Commit: `feat(screens): agrega estados de carga y error al panel del cajero`
 
 ### - [ ] Tarea 5: Confirmar venta contra Supabase
