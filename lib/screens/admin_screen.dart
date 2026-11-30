@@ -64,7 +64,7 @@ class _AdminScreenState extends State<AdminScreen> {
   String? _errorResumen;
 
   String? _tiendaDashboard; // null = todas
-  String _tiendaInventario = 't1';
+  String _tiendaInventario = '';
   String _busquedaInventario = '';
   String? _categoriaInventario;
   int _pagina = 1;
@@ -105,7 +105,7 @@ class _AdminScreenState extends State<AdminScreen> {
     } on ServicioException {
       if (!mounted) return;
       setState(() {
-        _error = 'No se pudo cargar el resumen';
+        _error = 'No se pudo cargar el inventario';
         _cargando = false;
       });
     }
