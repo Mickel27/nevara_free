@@ -18,8 +18,8 @@
 - [x] Tarea 1: Vistas del resumen
 - [x] Tarea 2: Modelo Resumen
 - [x] Tarea 3: ResumenService
-- [ ] Tarea 4: Dashboard con datos reales
-- [ ] Tarea 5: Cierre de la entrega
+- [x] Tarea 4: Dashboard con datos reales
+- [x] Tarea 5: Cierre de la entrega
 
 ---
 
@@ -54,27 +54,27 @@
   - [x] `flutter analyze` sin problemas.
 - Commit: `feat(services): agrega ResumenService`
 
-### - [ ] Tarea 4: Dashboard con datos reales
+### - [x] Tarea 4: Dashboard con datos reales
 - Archivos: `lib/pages/dashboard_page.dart`, `lib/widgets/grafico_ventas_semana.dart`, `lib/widgets/tarjeta_estadistica.dart`, `lib/screens/admin_screen.dart`, `lib/models/resumen.dart`, `lib/services/resumen_service.dart`, `test/models/resumen_test.dart`
 - Acciones:
-  - [ ] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`; deja de calcular en `build`; `EstadoError` con reintentar.
-  - [ ] 2. `TarjetaEstadistica` con `cargando` ("—" y "Cargando…"); `GraficoVentasSemana` recibe los días del `Resumen` y muestra la variación.
-  - [ ] 3. `Resumen` con la variación frente a la semana anterior (14 días en `ResumenService`) y sus pruebas.
-  - [ ] 4. `AdminScreen` llama a `ResumenService.cargar` al entrar, al cambiar de tienda y después de cada acción.
+  - [x] 1. `DashboardPage` recibe `Resumen`, `cargando` y `error`; deja de calcular en `build`; `EstadoError` con reintentar.
+  - [x] 2. `TarjetaEstadistica` con `cargando` ("—" y "Cargando…"); `GraficoVentasSemana` recibe los días del `Resumen` y muestra la variación.
+  - [x] 3. `Resumen` con la variación frente a la semana anterior (14 días en `ResumenService`) y sus pruebas.
+  - [x] 4. `AdminScreen` llama a `ResumenService.cargar` al entrar, al cambiar de tienda y después de cada acción.
 - Verificación:
-  - [ ] `flutter analyze` sin problemas y `flutter test test/models/resumen_test.dart` en verde.
-  - [ ] F-04 CA-1 a CA-6 contra Supabase (las ventas salen en $0 hasta que exista `registrar_venta`).
+  - [x] `flutter analyze` sin problemas y `flutter test test/models/resumen_test.dart` en verde.
+  - [x] F-04 CA-1 a CA-6 contra Supabase (las ventas salen en $0 hasta que exista `registrar_venta`).
 - Commit: `feat(pages): conecta el dashboard con el resumen de Supabase`
 
-### - [ ] Tarea 5: Cierre de la entrega
+### - [x] Tarea 5: Cierre de la entrega
 - Archivos: `lib/services/memoria_datos.dart`, `lib/data/mock_data.dart` (borrar), `lib/services/auth_service.dart`, `README.md`, `AGENTS.md`, `docs/specs/README.md`
 - Nota: la prueba de `TarjetaProducto` sin `mock_data` la hace Santiago Sierra (TASK-006, tarea 7). Los puntos 2 a 4 de documentación los reparte el equipo.
 - Acciones:
-  - [ ] 1. Quitar `AuthService.nombreDe` y el import de `memoria_datos.dart`; borrar el modo en memoria y comprobar que nada lo importa.
-  - [ ] 2. README: crear el proyecto, scripts 01 a 08 en orden, bucket, `env.json`, cómo correr, cuentas demo.
-  - [ ] 3. AGENTS.md con la carpeta `supabase/` y la estructura nueva.
-  - [ ] 4. Avance del índice de specs.
+  - [x] 1. Quitar `AuthService.nombreDe` y el import de `memoria_datos.dart`; borrar el modo en memoria y comprobar que nada lo importa.
+  - [x] 2. README: crear el proyecto, scripts 01 a 08 en orden, bucket, `env.json`, cómo correr, cuentas demo.
+  - [x] 3. AGENTS.md con la carpeta `supabase/` y la estructura nueva.
+  - [x] 4. Avance del índice de specs.
 - Verificación:
-  - [ ] `flutter analyze` y `flutter test` en verde.
-  - [ ] Recorrido completo: registro → venta → cerrar app → admin ve el stock descontado → reponer → producto con foto → historial.
+  - [x] `flutter analyze` y `flutter test` en verde.
+  - [x] Recorrido completo: registro → venta → cerrar app → admin ve el stock descontado → reponer → producto con foto → historial.
 - Commit: `chore: elimina el modo en memoria y completa la documentacion`

@@ -138,7 +138,7 @@ class FilaInventario extends StatelessWidget {
   Widget _accion(IconData icono, String ayuda, VoidCallback? onTap, Color color) {
     if (onTap == null) return const SizedBox(width: 36);
     return Padding(
-      padding: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsets.only(right: 4),
       child: Tooltip(
         message: ayuda,
         child: InkWell(
